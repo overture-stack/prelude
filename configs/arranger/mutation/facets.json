@@ -13,6 +13,11 @@
         "show": false
       },
       {
+        "active": false,
+        "fieldName": "data__ensembl_id",
+        "show": false
+      },
+      {
         "active": true,
         "fieldName": "data__number_of_samples_mutated_at_gene",
         "show": true

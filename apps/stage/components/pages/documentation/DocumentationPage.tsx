@@ -1,3 +1,4 @@
+import dimensions from '@/components/theme/dimensions';
 import { css, useTheme } from '@emotion/react';
 import Link from 'next/link';
 import { ReactElement, useMemo, useRef } from 'react';
@@ -46,15 +47,14 @@ const DocumentationPage = ({ sections, currentSection, headings, categoryLabels 
 							<ul css={styles.navList}>
 								{categorySections.map((section) => (
 									<li key={`${category}/${section.id}`} css={styles.navItem}>
-										<Link href={`/documentation/${category}/${section.id}`}>
-											<a
-												css={styles.navLink}
-												className={
-													currentSection?.id === section.id && currentSection?.category === category ? 'active' : ''
-												}
-											>
-												{section.title}
-											</a>
+										<Link
+											href={`/documentation/${category}/${section.id}`}
+											css={styles.navLink}
+											className={
+												currentSection?.id === section.id && currentSection?.category === category ? 'active' : ''
+											}
+										>
+											{section.title}
 										</Link>
 									</li>
 								))}
@@ -123,9 +123,9 @@ const getStyles = (theme: ReturnType<typeof createDocumentationTheme>) => ({
 		background: ${theme.colors.sidebar};
 		border-right: 1px solid ${theme.colors.sidebarBorder};
 		position: fixed;
-		height: calc(100vh - 97px);
+		height: calc(100vh - ${dimensions.navbar.height + dimensions.footer.height}px);
 		overflow-y: auto;
-		top: 50px;
+		top: ${dimensions.navbar.height}px;
 		left: 0;
 		z-index: ${theme.zIndices.sidebar};
 		display: flex;
@@ -615,6 +615,48 @@ const getStyles = (theme: ReturnType<typeof createDocumentationTheme>) => ({
 				background: none;
 				padding: 0;
 				word-break: normal; /* Don't break words in code blocks */
+			}
+
+			/* Syntax highlighting: highlight.js token classes, added at build time (lib/documentation.ts) */
+			code.hljs {
+				color: ${theme.colors.codeSyntaxText};
+			}
+
+			.hljs-comment,
+			.hljs-quote {
+				color: ${theme.colors.codeSyntaxComment};
+				font-style: italic;
+			}
+
+			.hljs-keyword,
+			.hljs-built_in,
+			.hljs-selector-tag,
+			.hljs-meta {
+				color: ${theme.colors.codeSyntaxKeyword};
+				font-weight: 600;
+			}
+
+			.hljs-string,
+			.hljs-regexp,
+			.hljs-addition {
+				color: ${theme.colors.codeSyntaxString};
+			}
+
+			.hljs-attr,
+			.hljs-attribute,
+			.hljs-property,
+			.hljs-variable,
+			.hljs-template-variable,
+			.hljs-title,
+			.hljs-section {
+				color: ${theme.colors.codeSyntaxName};
+			}
+
+			.hljs-number,
+			.hljs-literal,
+			.hljs-symbol,
+			.hljs-deletion {
+				color: ${theme.colors.codeSyntaxNumber};
 			}
 
 			.copy-code-button {

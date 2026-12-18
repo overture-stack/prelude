@@ -48,7 +48,7 @@
       "fieldName": "submission_metadata.submission_id"
     },
     {
-      "displayName": "Submission Metadata Source File Hash",
+      "displayName": "Submission Metadata Source File Name",
       "fieldName": "submission_metadata.source_file_name"
     },
     {

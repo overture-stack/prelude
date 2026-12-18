@@ -1,3 +1,6 @@
+// Tailwind and the design tokens, for the shadcn/ui components
+import '../styles/globals.css';
+
 import { getSession, SessionProvider } from 'next-auth/react';
 import { AppContext } from 'next/app';
 import { useState } from 'react';

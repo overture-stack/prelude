@@ -1,4 +1,5 @@
 {
+  "description": "Mutation Frequency: mutation and copy-number summaries per gene per cancer type, including samples mutated, mutation frequency, and copy-number gains and losses (cBioPortal, TCGA). One record per gene per cancer type; cancer_type is a TCGA study code such as BRCA or PRAD.",
   "documentType": "records",
   "esIndex": "mutation-index"
 }

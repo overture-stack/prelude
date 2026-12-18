@@ -21,6 +21,7 @@
 
 import { css, useTheme } from '@emotion/react';
 import cx from 'classnames';
+import { ChevronDownIcon } from 'lucide-react';
 import { MouseEventHandler, ReactElement, ReactNode, SyntheticEvent, useEffect, useRef, useState } from 'react';
 
 import defaultTheme from '../theme';
@@ -50,7 +51,7 @@ const Dropdown = ({
 }): ReactElement => {
 	const [open, setOpen] = useState(false);
 	const theme: typeof defaultTheme = useTheme();
-	const node: any = useRef();
+	const node: any = useRef(null);
 	const router = useRouter();
 
 	const hasData = data?.length > 0;
@@ -105,17 +106,14 @@ const Dropdown = ({
 		>
 			{children || label}
 
-			<div
+			{/* The CRE mocks' 12px chevron, 4px after the label */}
+			<ChevronDownIcon
+				aria-hidden
 				css={css`
-					display: flex;
-					align-items: center;
-					margin-left: 10px;
-					width: 4px;
-					height: 4px;
-					border: 1px solid ${theme.colors.grey_3};
-					border-top: none;
-					border-right: none;
-					transform: rotate(-45deg);
+					width: 12px;
+					height: 12px;
+					margin-left: 4px;
+					flex-shrink: 0;
 				`}
 			/>
 

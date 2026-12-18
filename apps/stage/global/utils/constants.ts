@@ -32,10 +32,11 @@ export const LOGIN_PATH = '/login';
 export const ROOT_PATH = '/';
 
 export enum INTERNAL_PATHS {
-	DATATABLE_1 = '/correlationTable',
+	DATATABLE_1 = '/differentialExpressionTable',
 	DATATABLE_2 = '/mutationTable',
 	DATATABLE_3 = '/expressionTable',
 	DATATABLE_4 = '/proteinTable',
+	DATATABLE_6 = '/proteinAbundanceTable',
 	HOME = '/home',
 	DOCUMENTATION = '/documentation',
 	CONFIG_GENERATOR = '/configGenerator',
@@ -44,14 +45,16 @@ export enum INTERNAL_PATHS {
 // arranger endpoints
 export const ARRANGER_INTROSPECTION = urlJoin(NEXT_PUBLIC_ARRANGER_API, 'introspection');
 export const ARRANGER_INTROSPECTION_SQON = urlJoin(NEXT_PUBLIC_ARRANGER_API, 'introspection/sqon');
-export const ARRANGER_INTROSPECTION_CORRELATION = urlJoin(NEXT_PUBLIC_ARRANGER_API, 'introspection/correlation');
+export const ARRANGER_INTROSPECTION_DIFFERENTIAL_EXPRESSION = urlJoin(NEXT_PUBLIC_ARRANGER_API, 'introspection/differential_expression');
 export const ARRANGER_INTROSPECTION_MUTATION = urlJoin(NEXT_PUBLIC_ARRANGER_API, 'introspection/mutation');
 export const ARRANGER_INTROSPECTION_EXPRESSION = urlJoin(NEXT_PUBLIC_ARRANGER_API, 'introspection/expression');
 export const ARRANGER_INTROSPECTION_PROTEIN = urlJoin(NEXT_PUBLIC_ARRANGER_API, 'introspection/protein');
-export const ARRANGER_GQL_CORRELATION = urlJoin(NEXT_PUBLIC_ARRANGER_API, 'correlation/graphql/apollo');
+export const ARRANGER_INTROSPECTION_PROTEIN_ABUNDANCE = urlJoin(NEXT_PUBLIC_ARRANGER_API, 'introspection/protein_abundance');
+export const ARRANGER_GQL_DIFFERENTIAL_EXPRESSION = urlJoin(NEXT_PUBLIC_ARRANGER_API, 'differential_expression/graphql/apollo');
 export const ARRANGER_GQL_MUTATION = urlJoin(NEXT_PUBLIC_ARRANGER_API, 'mutation/graphql/apollo');
 export const ARRANGER_GQL_EXPRESSION = urlJoin(NEXT_PUBLIC_ARRANGER_API, 'expression/graphql/apollo');
 export const ARRANGER_GQL_PROTEIN = urlJoin(NEXT_PUBLIC_ARRANGER_API, 'protein/graphql/apollo');
+export const ARRANGER_GQL_PROTEIN_ABUNDANCE = urlJoin(NEXT_PUBLIC_ARRANGER_API, 'protein_abundance/graphql/apollo');
 
 // external docs links
 export const ELASTICVUE_DOCS =
@@ -78,6 +81,7 @@ export const INTERNAL_API_PROXY = {
 	DATATABLE_3_ARRANGER: urlJoin(PROXY_API_PATH, 'dataset_3_arranger'),
 	DATATABLE_4_ARRANGER: urlJoin(PROXY_API_PATH, 'dataset_4_arranger'),
 	DATATABLE_5_ARRANGER: urlJoin(PROXY_API_PATH, 'dataset_5_arranger'),
+	DATATABLE_6_ARRANGER: urlJoin(PROXY_API_PATH, 'dataset_6_arranger'),
 	MOLECULAR_ARRANGER: urlJoin(PROXY_API_PATH, 'molecular_arranger'),
 	PROTECTED_ARRANGER: urlJoin(PROXY_PROTECTED_API_PATH, 'arranger'),
 	PROTECTED_KEYCLOAK_APIKEY_ENDPOINT: urlJoin(PROXY_PROTECTED_API_PATH, 'keycloak/apikey'),

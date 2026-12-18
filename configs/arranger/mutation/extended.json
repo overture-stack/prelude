@@ -16,6 +16,10 @@
       "fieldName": "data.entrez_gene_id"
     },
     {
+      "displayName": "Ensembl Id",
+      "fieldName": "data.ensembl_id"
+    },
+    {
       "displayName": "Number Of Samples Mutated At Gene",
       "fieldName": "data.number_of_samples_mutated_at_gene"
     },
@@ -72,7 +76,7 @@
       "fieldName": "submission_metadata.submission_id"
     },
     {
-      "displayName": "Submission Metadata Source File Hash",
+      "displayName": "Submission Metadata Source File Name",
       "fieldName": "submission_metadata.source_file_name"
     },
     {

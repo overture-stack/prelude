@@ -21,7 +21,7 @@
 
 const dimensions = {
 	navbar: {
-		height: 50,
+		height: 70, // the CRE mocks' Main Nav
 	},
 	footer: {
 		height: 47,

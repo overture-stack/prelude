@@ -1,4 +1,5 @@
 {
+  "description": "Protein-Protein Interactions: interaction pairs with a score for each kind of evidence (STRING v12). combined_score, from 0 to 1000, is the confidence that the two proteins interact; 700 or more is STRING's high-confidence cut-off. It is not a tissue or expression measure.",
   "documentType": "records",
   "esIndex": "protein-index"
 }

@@ -7,7 +7,7 @@ import { INTERNAL_PATHS } from '../../global/utils/constants';
 import { DictionaryInfo } from '../../pages/api/dictionaries';
 import { InternalLink } from '../Link';
 import Dropdown from './Dropdown';
-import { StyledListLink } from './styles';
+import { StyledListInternalLink, navItemStyles } from './styles';
 
 const DictionaryDropdown = () => {
 	const router = useRouter();
@@ -42,40 +42,25 @@ const DictionaryDropdown = () => {
 	if (dictionaries.length === 1) {
 		const dictionary = dictionaries[0];
 		return (
-			<InternalLink path={dictionary.path}>
-				<a
-					css={css`
-						width: 100%;
-						height: 100%;
-						display: flex;
-						align-items: center;
-						justify-content: center;
-						color: ${theme.colors.accent_dark};
-						font-size: 14px;
-						font-weight: bold;
-						text-decoration: none;
-						cursor: pointer;
-
-						&.active {
-							color: ${theme.colors.primary_dark};
-							background-color: ${theme.colors.grey_1};
-						}
-					`}
-					className={cx({ active: router.asPath.startsWith(dictionary.path) })}
-				>
-					Data Dictionaries
-				</a>
+			<InternalLink
+				path={dictionary.path}
+				css={navItemStyles(theme)}
+				className={cx({ active: router.asPath.startsWith(dictionary.path) })}
+			>
+				Data Dictionaries
 			</InternalLink>
 		);
 	}
 
 	// Generate dropdown items for multiple dictionaries
 	const dropdownItems = dictionaries.map((dictionary) => (
-		<InternalLink key={dictionary.id} path={dictionary.path}>
-			<StyledListLink className={cx({ active: router.asPath.startsWith(dictionary.path) })}>
-				{dictionary.title}
-			</StyledListLink>
-		</InternalLink>
+		<StyledListInternalLink
+			key={dictionary.id}
+			path={dictionary.path}
+			className={cx({ active: router.asPath.startsWith(dictionary.path) })}
+		>
+			{dictionary.title}
+		</StyledListInternalLink>
 	));
 
 	// Convert dictionary paths to INTERNAL_PATHS type using type assertion
@@ -83,16 +68,7 @@ const DictionaryDropdown = () => {
 
 	return (
 		<Dropdown
-			css={css`
-				width: 100%;
-				height: 100%;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				color: ${theme.colors.accent_dark};
-				font-size: 14px;
-				font-weight: bold;
-			`}
+			css={navItemStyles(theme)}
 			data={dropdownItems}
 			label="Dictionaries"
 			urls={dictionaryPaths}

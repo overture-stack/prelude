@@ -40,7 +40,7 @@ import { getTableFieldMapping } from '../config/tableFieldMappings';
  * Extract Hugo symbols from selected table rows
  *
  * @param selectedRows - Array of selected row objects from Arranger table
- * @param sourceTableName - Table ID (e.g., 'correlationTable', 'mutationTable')
+ * @param sourceTableName - Table ID (e.g., 'proteinTable', 'mutationTable')
  * @returns Array of unique Hugo symbol strings
  */
 export function extractHugoSymbols(selectedRows: any[], sourceTableName: string): string[] {

@@ -20,6 +20,14 @@
       },
       {
         "canChangeShow": true,
+        "fieldName": "data.ensembl_id",
+        "show": true,
+        "sortable": true,
+        "jsonPath": "$.data.ensembl_id",
+        "query": "data { ensembl_id }"
+      },
+      {
+        "canChangeShow": true,
         "fieldName": "data.number_of_samples_mutated_at_gene",
         "show": true,
         "sortable": true,

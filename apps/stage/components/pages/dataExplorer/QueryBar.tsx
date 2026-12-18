@@ -21,7 +21,6 @@
 
 import { css, useTheme } from '@emotion/react';
 import { SQONViewer, useArrangerTheme } from '@overture-stack/arranger-components';
-import { Row } from 'react-grid-system';
 import { createQueryBarTheme } from './theme/queryBarTheme';
 
 /**
@@ -82,8 +81,7 @@ const QueryBar = ({ callerName }: QueryBarProps) => {
 	 * - JSX looks like HTML but is actually JavaScript
 	 */
 	return (
-		<Row
-			gutterWidth={2}
+		<div
 			/**
 			 * CSS-in-JS with Emotion:
 			 * - css prop accepts template literals
@@ -95,8 +93,12 @@ const QueryBar = ({ callerName }: QueryBarProps) => {
 			 * - Returns CSS styling
 			 */
 			css={(theme) => css`
+				/* the flex row react-grid-system's Row (gutterWidth 2) rendered */
+				display: flex;
+				flex-wrap: wrap;
+				flex: 0 0 auto;
 				min-height: 48px;
-				margin: 10px 0;
+				margin: 10px -1px;
 				background-color: ${theme.colors.white};
 				border-radius: 5px;
 				${theme.shadow.default};
@@ -113,7 +115,7 @@ const QueryBar = ({ callerName }: QueryBarProps) => {
 			 * - Not HOW to do it (Arranger handles the implementation)
 			 */}
 			<SQONViewer />
-		</Row>
+		</div>
 	);
 };
 

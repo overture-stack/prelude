@@ -22,6 +22,7 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import Link from 'next/link';
+import { ComponentProps } from 'react';
 
 import getInternalLink from '../global/utils/getInternalLink';
 import defaultTheme from './theme';
@@ -59,10 +60,9 @@ export const StyledLinkAsButton = styled(StyledLink)`
 	`}
 `;
 
-export const InternalLink = ({ children, path }: { children: React.ReactNode; path: string }) => (
-	<Link href={getInternalLink({ path })} passHref>
-		{children}
-	</Link>
+// Next 13+ renders the <a> itself, so styling and other anchor props go on InternalLink directly
+export const InternalLink = ({ path, ...props }: Omit<ComponentProps<typeof Link>, 'href'> & { path: string }) => (
+	<Link href={getInternalLink({ path })} {...props} />
 );
 
 export default StyledLink;

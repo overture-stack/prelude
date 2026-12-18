@@ -1,0 +1,51 @@
+{
+  "extended": [
+    {
+      "fieldName": "hugo_symbol_autocomplete",
+      "displayName": "Hugo Symbol Autocomplete",
+      "quickSearchEnabled": true
+    },
+    {
+      "displayName": "Hugo Symbol",
+      "fieldName": "data.hugo_symbol",
+      "primaryKey": true,
+      "quickSearchEnabled": true
+    },
+    {
+      "displayName": "Abundance (ppm)",
+      "fieldName": "data.abundance_ppm"
+    },
+    {
+      "displayName": "Tissue",
+      "fieldName": "data.tissue"
+    },
+    {
+      "displayName": "Dataset Name",
+      "fieldName": "data.dataset_name"
+    },
+    {
+      "displayName": "Is Oncogene",
+      "fieldName": "data.is_oncogene"
+    },
+    {
+      "displayName": "Is Tumor Suppressor Gene",
+      "fieldName": "data.is_tumor_suppressor_gene"
+    },
+    {
+      "displayName": "Submission Metadata",
+      "fieldName": "submission_metadata"
+    },
+    {
+      "displayName": "Submission Metadata Submission Id",
+      "fieldName": "submission_metadata.submission_id"
+    },
+    {
+      "displayName": "Submission Metadata Source File Name",
+      "fieldName": "submission_metadata.source_file_name"
+    },
+    {
+      "displayName": "Submission Metadata Processed At",
+      "fieldName": "submission_metadata.processed_at"
+    }
+  ]
+}

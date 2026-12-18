@@ -98,7 +98,7 @@ const StyledListLink = styled('a')`
 
 const UserDropdown = () => {
 	const [open, setOpen] = useState(false);
-	const node: any = useRef();
+	const node: any = useRef(null);
 	const router = useRouter();
 	const theme = useTheme();
 	const { NEXT_PUBLIC_AUTH_PROVIDER } = getConfig();

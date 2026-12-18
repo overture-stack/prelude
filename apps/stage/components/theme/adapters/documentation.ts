@@ -73,6 +73,13 @@ export const createDocumentationTheme = (stageTheme: StageThemeInterface) => {
 			codeInline: colors.accent2_dark,
 			codeBorder: colors.grayscale_lighter,
 			codeText: colors.secondary,
+			// Syntax highlighting in code blocks; each reads at 4.5:1 or more on codeBackground
+			codeSyntaxText: colors.black,
+			codeSyntaxComment: colors.grey_5,
+			codeSyntaxKeyword: colors.primary_dark,
+			codeSyntaxString: colors.accent2_dark,
+			codeSyntaxName: colors.accent1_medium,
+			codeSyntaxNumber: colors.accent1_dark,
 			linkText: colors.secondary,
 			linkTextHover: colors.secondary_dark,
 

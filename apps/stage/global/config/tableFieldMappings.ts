@@ -49,11 +49,11 @@ export interface TableFieldMapping {
  * Value: Field mapping configuration
  */
 export const TABLE_FIELD_MAPPINGS: Record<string, TableFieldMapping> = {
-	correlationTable: {
-		tableName: 'Correlation Table',
-		tablePath: '/correlationTable',
-		hugoSymbolFields: ['data.hugo_symbol_a', 'data.hugo_symbol_b'],
-		filterStrategy: 'dual',
+	differentialExpressionTable: {
+		tableName: 'Differential Expression Table',
+		tablePath: '/differentialExpressionTable',
+		hugoSymbolFields: ['data.hugo_symbol'],
+		filterStrategy: 'single',
 	},
 	mutationTable: {
 		tableName: 'Mutation Table',
@@ -72,6 +72,12 @@ export const TABLE_FIELD_MAPPINGS: Record<string, TableFieldMapping> = {
 		tablePath: '/proteinTable',
 		hugoSymbolFields: ['data.hugo_symbol_a', 'data.hugo_symbol_b'],
 		filterStrategy: 'dual',
+	},
+	proteinAbundanceTable: {
+		tableName: 'Protein Abundance Table',
+		tablePath: '/proteinAbundanceTable',
+		hugoSymbolFields: ['data.hugo_symbol'],
+		filterStrategy: 'single',
 	},
 };
 

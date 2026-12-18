@@ -19,276 +19,142 @@
  *
  */
 
-const base = {
-	white: '#fff',
-	black: '#282A35',
-	red: '#9E005D',
+
+/**
+ * Stage's Emotion colour names, each taken from an Overture Design System token
+ * (design-tokens/tokens.ts, generated from the Figma variables).
+ *
+ * The names stay as Stage's components and the Arranger and Lectern theme adapters use them.
+ * Where the design system has no colour of that name, the token is the nearest in the same
+ * family: Stage's navy primary moves onto the design system's blue primary scale, its sky-blue
+ * secondary onto the same scale, the dark-blue accent1 onto information (indigo), the pink
+ * accent2 onto tertiary, the lime accent3 onto warning, and greys onto neutral.
+ *
+ * Values stay concrete colours, not var(--...), because Stage appends hex alpha to some
+ * (`${colors.secondary_light}20`) and Arranger passes some through the `color` library.
+ */
+
+import { type DesignTokenName, lightTokens } from '../../design-tokens/tokens';
+import { type DesignTokens, resolveTokens } from '../../lib/designTokens';
+
+export const stageColorTokens = {
+	white: 'neutral-white',
+	black: 'neutral-12',
+	red: 'error-9',
+
+	grey_1: 'neutral-2',
+	grey_2: 'neutral-4',
+	grey_3: 'neutral-8',
+	grey_4: 'information-7',
+	grey_5: 'neutral-11',
+	grey_6: 'neutral-12',
+	grey_highlight: 'neutral-5',
+
+	grayscale_dark: 'neutral-12',
+	grayscale_medium: 'neutral-11',
+	grayscale_light: 'neutral-8',
+	grayscale_lighter: 'neutral-5',
+	grayscale_lightest: 'neutral-3',
+	grayscale_pale: 'neutral-2',
+
+	primary: 'primary',
+	primary_dark: 'primary-12',
+	primary_darker: 'primary-12',
+	primary_light: 'primary-10',
+	primary_lighter: 'primary-9',
+	primary_lightest: 'primary-8',
+	primary_pale: 'primary-3',
+	primary_palest: 'primary-2',
+
+	secondary: 'primary-11',
+	secondary_dark: 'primary-9',
+	secondary_light: 'primary-8',
+	secondary_lighter: 'primary-7',
+	secondary_lightest: 'primary-5',
+	secondary_pale: 'primary-4',
+	secondary_palest: 'primary-2',
+	secondary_accessible: 'primary-11',
+	secondary_1: 'primary-5',
+	secondary_2: 'primary-8',
+	secondary_black: 'neutral-12',
+
+	accent1_dark: 'information-12',
+	accent1_medium: 'information-10',
+	accent1_light: 'information-9',
+	accent1_lighter: 'information-7',
+	accent1_lightest: 'information-6',
+	accent1_pale: 'information-3',
+
+	accent2: 'tertiary-9',
+	accent2_dark: 'tertiary-10',
+	accent2_medium: 'tertiary-9',
+	accent2_light: 'tertiary-8',
+	accent2_lighter: 'tertiary-7',
+	accent2_lightest: 'tertiary-5',
+	accent2_pale: 'tertiary-3',
+
+	accent3: 'warning-9',
+	accent3_dark: 'warning-10',
+	accent3_medium: 'warning-9',
+	accent3_light: 'warning-6',
+	accent3_lighter: 'warning-4',
+	accent3_lightest: 'warning-3',
+	accent3_pale: 'warning-2',
+
+	accent: 'information-10',
+	accent_dark: 'information-12',
+	accent_light: 'information-9',
+	accent_1: 'information-3',
+
+	gradient_start: 'primary-9',
+	gradient_end: 'secondary-7',
+
+	success: 'success-9',
+	success_dark: 'success-11',
+	success_light: 'success-3',
+
+	error: 'error-9',
+	error_dark: 'error-11',
+	error_light: 'error-3',
+	error_1: 'error-3',
+	error_2: 'error-5',
+
+	warning: 'warning-9',
+	warning_dark: 'warning-11',
+	warning_light: 'warning-2',
+	warning_1: 'warning-2',
+} as const satisfies Record<string, DesignTokenName>;
+
+export type StageColorName = keyof typeof stageColorTokens;
+
+const hexToRgbTriple = (hex: string): string => {
+	const digits = hex.replace('#', '');
+	const full = digits.length === 3 ? [...digits].map((d) => d + d).join('') : digits.slice(0, 6);
+	return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16)).join(', ');
 };
 
-const grey = {
-	grey_1: '#F2F5F8',
-	grey_2: '#E8EAED',
-	grey_3: '#AEAFB3',
-	grey_4: '#9BB9D1',
-	grey_5: '#5E6068',
-	grey_6: '#282A35',
-	grey_highlight: '#DFDFE1',
+/** Stage's colour names, from resolved design tokens */
+export const buildColors = (tokens: DesignTokens) => {
+	const named = Object.fromEntries(
+		Object.entries(stageColorTokens).map(([name, token]) => [name, tokens[token]]),
+	) as Record<StageColorName, string>;
+
+	return {
+		...named,
+		// derived from the named colours above
+		accent_light_rgb: hexToRgbTriple(named.accent_light),
+		accent_highlight: `${named.accent_light}40`,
+		gradient: `linear-gradient(90deg, ${named.gradient_start} 0%, ${named.gradient_end} 100%)`,
+	};
 };
 
-const primary = {
-	primary: '#113052',
-	primary_dark: '#0A1F35',
-	primary_darker: '#06131F',
-	primary_light: '#1A4270',
-	primary_lighter: '#265A97',
-	primary_lightest: '#3373BF',
-	primary_pale: '#DAE2EC',
-	primary_palest: '#EDF1F5',
-};
+export type StageColors = ReturnType<typeof buildColors>;
 
-// Blue shades from the Secondary palette
-const secondary = {
-	secondary: '#0B75A2',
-	secondary_dark: '#109ED9',
-	secondary_light: '#4BC6F0',
-	secondary_lighter: '#66CEF2',
-	secondary_lightest: '#AEE5F8',
-	secondary_pale: '#D2F1FB',
-	secondary_palest: '#EDF9FD',
+// Checked when the module loads: every token named above exists (the type check covers it too)
+Object.values(stageColorTokens).forEach((token) => {
+	if (!(token in lightTokens)) throw new Error(`Stage colour maps to unknown design token "${token}"`);
+});
 
-	// Legacy names for backward compatibility
-	secondary_accessible: '#0B75A2', // Using the main secondary color
-	secondary_1: '#AEE5F8', // Matching secondary_lightest
-	secondary_2: '#4BC6F0', // Matching secondary_light
-	secondary_black: '#282A35', // Using the black color
-};
+const colors: StageColors = buildColors(resolveTokens());
 
-// Dark blue shades from the Accent 1 palette
-const accent1 = {
-	accent1_dark: '#00305D',
-	accent1_medium: '#04518C',
-	accent1_light: '#4F85AE',
-	accent1_lighter: '#9BB9D1',
-	accent1_lightest: '#C0D3E2',
-	accent1_pale: '#E5EDF3',
-};
-
-// Purple/Pink shades from the Accent 2 palette
-const accent2 = {
-	accent2: '#B74A89', // Main accent2 color for facets
-	accent2_dark: '#9E005D',
-	accent2_medium: '#B74A89',
-	accent2_light: '#C772A3',
-	accent2_lighter: '#E2B7D0',
-	accent2_lightest: '#EDD2E1',
-	accent2_pale: '#F7ECF3',
-};
-
-// Yellow/Gold shades from the Accent 3 palette
-const accent3 = {
-	accent3: '#D9DE3A', // Main accent3 color for facets
-	accent3_dark: '#CFD509',
-	accent3_medium: '#D9DE3A',
-	accent3_light: '#E4E775',
-	accent3_lighter: '#F0F2B0',
-	accent3_lightest: '#F5F7CE',
-	accent3_pale: '#FBFBEB',
-};
-
-// Legacy accent properties for backward compatibility
-const accent = {
-	accent: '#04518C', // Changed to a more vibrant blue
-	accent_dark: '#00305D', // Using accent1_dark
-	accent_light: '#4F85AE', // Changed to be more vibrant
-	accent_light_rgb: '79, 133, 174', // RGB version of new accent_light
-	accent_1: '#E5EDF3', // Using accent1_pale
-	accent_highlight: '#4F85AE40', // Semi-transparent version of accent1_light
-};
-
-// Grayscale colors
-const grayscale = {
-	grayscale_dark: '#282A35',
-	grayscale_medium: '#5E6068',
-	grayscale_light: '#AEAFB3',
-	grayscale_lighter: '#DFDFE1',
-	grayscale_lightest: '#F2F3F5',
-	grayscale_pale: '#F2F5F8',
-};
-
-// Gradient colors
-const gradients = {
-	gradient_start: '#45A0D4',
-	gradient_end: '#6EC9D0',
-	gradient: 'linear-gradient(90deg, #45A0D4 0%, #6EC9D0 100%)',
-};
-
-// Success, error, warning states
-const success = {
-	success: '#00A88F',
-	success_dark: '#00896F',
-	success_light: '#E6F7F4',
-};
-
-const error = {
-	error: '#9E005D',
-	error_dark: '#7D0049',
-	error_light: '#F7E6EF',
-
-	// Legacy error names for backward compatibility
-	error_1: '#F7E6EF', // Using error_light
-	error_2: '#EDD2E1', // Using accent2_lightest
-};
-
-const warning = {
-	warning: '#CFD509',
-	warning_dark: '#A9AD07',
-	warning_light: '#F9FAE6',
-
-	// Legacy warning name for backward compatibility
-	warning_1: '#F9FAE6', // Using warning_light
-};
-
-export default {
-	...base,
-	...grey,
-	...grayscale,
-	...primary,
-	...secondary,
-	...accent1,
-	...accent2,
-	...accent3,
-	...accent, // Include legacy accent properties
-	...gradients,
-	...success,
-	...error,
-	...warning,
-};
-
-// Clean update for future
-
-// const home = {
-// 	hero: '#0B75A2',
-// 	main: '#F2F5F8',
-// 	button: '#00A88F',
-// 	highlight: '#109ED9',
-// };
-
-// const base = {
-// 	white: '#fff',
-// 	black: '#282A35',
-// 	red: '#9E005D',
-// };
-
-// const grey = {
-// 	grey_1: '#F2F5F8',
-// 	grey_2: '#F2F3F5',
-// 	grey_3: '#AEAFB3',
-// 	grey_4: '#9BB9D1',
-// 	grey_5: '#5E6068',
-// 	grey_6: '#282A35',
-// 	grey_highlight: '#DFDFE1',
-// };
-
-// // Teal/Green shades from the Primary palette
-// const primary = {
-// 	primary: '#00A88F',
-// 	primary_dark: '#00C4A7',
-// 	primary_light: '#00DDBE',
-// 	primary_lighter: '#40E6CF',
-// 	primary_lightest: '#99F1E5',
-// 	primary_pale: '#CCF8F2',
-// 	primary_palest: '#E5FBF8',
-// };
-
-// // Blue shades from the Secondary palette
-// const secondary = {
-// 	secondary: '#0B75A2',
-// 	secondary_dark: '#109ED9',
-// 	secondary_light: '#4BC6F0',
-// 	secondary_lighter: '#66CEF2',
-// 	secondary_lightest: '#AEE5F8',
-// 	secondary_pale: '#D2F1FB',
-// 	secondary_palest: '#EDF9FD',
-// };
-
-// // Dark blue shades from the Accent 1 palette
-// const accent1 = {
-// 	accent1_dark: '#00305D',
-// 	accent1_medium: '#04518C',
-// 	accent1_light: '#4F85AE',
-// 	accent1_lighter: '#9BB9D1',
-// 	accent1_lightest: '#C0D3E2',
-// 	accent1_pale: '#E5EDF3',
-// };
-
-// // Purple/Pink shades from the Accent 2 palette
-// const accent2 = {
-// 	accent2_dark: '#9E005D',
-// 	accent2_medium: '#B74A89',
-// 	accent2_light: '#C772A3',
-// 	accent2_lighter: '#E2B7D0',
-// 	accent2_lightest: '#EDD2E1',
-// 	accent2_pale: '#F7ECF3',
-// };
-
-// // Yellow/Gold shades from the Accent 3 palette
-// const accent3 = {
-// 	accent3_dark: '#CFD509',
-// 	accent3_medium: '#D9DE3A',
-// 	accent3_light: '#E4E775',
-// 	accent3_lighter: '#F0F2B0',
-// 	accent3_lightest: '#F5F7CE',
-// 	accent3_pale: '#FBFBEB',
-// };
-
-// // Grayscale colors
-// const grayscale = {
-// 	grayscale_dark: '#282A35',
-// 	grayscale_medium: '#5E6068',
-// 	grayscale_light: '#AEAFB3',
-// 	grayscale_lighter: '#DFDFE1',
-// 	grayscale_lightest: '#F2F3F5',
-// 	grayscale_pale: '#F2F5F8',
-// };
-
-// // Gradient colors
-// const gradients = {
-// 	gradient_start: '#45A0D4',
-// 	gradient_end: '#6EC9D0',
-// 	gradient: 'linear-gradient(90deg, #45A0D4 0%, #6EC9D0 100%)',
-// };
-
-// // Success, error, warning states
-// const success = {
-// 	success: '#00A88F',
-// 	success_dark: '#00896F',
-// 	success_light: '#E6F7F4',
-// };
-
-// const error = {
-// 	error: '#9E005D',
-// 	error_dark: '#7D0049',
-// 	error_light: '#F7E6EF',
-// };
-
-// const warning = {
-// 	warning: '#CFD509',
-// 	warning_dark: '#A9AD07',
-// 	warning_light: '#F9FAE6',
-// };
-
-// export default {
-// 	...base,
-// 	...grey,
-// 	...grayscale,
-// 	...primary,
-// 	...secondary,
-// 	...accent1,
-// 	...accent2,
-// 	...accent3,
-// 	...gradients,
-// 	...success,
-// 	...error,
-// 	...warning,
-// 	...home,
-// };
+export default colors;

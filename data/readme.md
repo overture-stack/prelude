@@ -6,11 +6,13 @@ This folder holds the data files used by the platform.
 
 | Path         | Contents                                                                                      |
 | ------------ | --------------------------------------------------------------------------------------------- |
-| `tables/`    | Dataset CSVs loaded into the portal (one `<name>.csv` per table, e.g. `correlation.csv`).     |
-| `fixtures/`  | Fixture-generation toolkit (build scripts, schema, generated `fixtures.jsonl`).               |
+| `tables/argo_clinical/` | The ARGO clinical test records behind the `donor` catalogue (loaded by the setup step) |
+| `testbed/`   | Empty: the default mount point for the QA test data. Set `TESTBED_DATA_DIR` in `.env` to the folder holding it; the data is never copied into this repository |
+| `fixtures/`  | Prelude's earlier QA question format and its build scripts; not loaded on the QA test bed (the CRE case set replaced it) |
 
-To add a table, drop `tables/<name>.csv` here and list `<name>` in the
-`DATA_TABLES` variable of the `conductor-cli` service in `docker-compose.yml`.
+On the QA test bed, the Drug Discovery tables load from `TESTBED_DATA_DIR` as listed in the
+`DATA_TABLES` variable of the `conductor-cli` service in `docker-compose.yml`. To add a table,
+see "Adding a table" in `docs/cases-and-data/02-Test-Data.md`.
 
 Below are guidelines for optimal data management:
 

@@ -8,7 +8,7 @@ import { DataTableInfo } from '../../global/utils/dataTablesDiscovery';
 import { DATA_TABLE_GROUP_ORDER } from '../../global/utils/tableConfig';
 import { InternalLink } from '../Link';
 import Dropdown from './Dropdown';
-import { StyledListLink } from './styles';
+import { StyledListInternalLink, navItemStyles } from './styles';
 
 function sortGroups(groups: string[]): string[] {
 	return [...groups].sort((a, b) => {
@@ -54,29 +54,12 @@ const DataTablesDropdown = () => {
 	if (dataTables.length === 1) {
 		const table = dataTables[0];
 		return (
-			<InternalLink path={table.path}>
-				<a
-					css={css`
-						width: 100%;
-						height: 100%;
-						display: flex;
-						align-items: center;
-						justify-content: center;
-						color: ${theme.colors.accent_dark};
-						font-size: 14px;
-						font-weight: bold;
-						text-decoration: none;
-						cursor: pointer;
-
-						&.active {
-							color: ${theme.colors.primary_dark};
-							background-color: ${theme.colors.grey_1};
-						}
-					`}
-					className={cx({ active: router.asPath.startsWith(table.path) })}
-				>
-					Data Explorer
-				</a>
+			<InternalLink
+				path={table.path}
+				css={navItemStyles(theme)}
+				className={cx({ active: router.asPath.startsWith(table.path) })}
+			>
+				Data Explorer
 			</InternalLink>
 		);
 	}
@@ -110,9 +93,13 @@ const DataTablesDropdown = () => {
 			{group}
 		</div>,
 		...grouped.get(group)!.map((table) => (
-			<InternalLink key={table.id} path={table.path}>
-				<StyledListLink className={cx({ active: router.asPath.startsWith(table.path) })}>{table.title}</StyledListLink>
-			</InternalLink>
+			<StyledListInternalLink
+				key={table.id}
+				path={table.path}
+				className={cx({ active: router.asPath.startsWith(table.path) })}
+			>
+				{table.title}
+			</StyledListInternalLink>
 		)),
 	]);
 
@@ -121,16 +108,7 @@ const DataTablesDropdown = () => {
 
 	return (
 		<Dropdown
-			css={css`
-				width: 100%;
-				height: 100%;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				color: ${theme.colors.accent_dark};
-				font-size: 14px;
-				font-weight: bold;
-			`}
+			css={navItemStyles(theme)}
 			data={dropdownItems}
 			label="Explore Data"
 			urls={tablePaths}

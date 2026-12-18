@@ -47,7 +47,7 @@ export function discoverDataTables(): DataTableInfo[] {
 		 * Filter for directories that match our data table naming pattern.
 		 *
 		 * Supports two patterns:
-		 * - *Table suffix: correlationTable, mutationTable, expressionTable, proteinTable
+		 * - *Table suffix: differentialExpressionTable, mutationTable, expressionTable, proteinTable
 		 * - dataTable* prefix: dataTableOne (legacy, kept for backwards compatibility)
 		 */
 		const dataTableDirs = entries.filter(

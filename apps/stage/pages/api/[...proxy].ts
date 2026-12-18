@@ -13,6 +13,7 @@ const {
 	NEXT_PUBLIC_ARRANGER_DATATABLE_3_API,
 	NEXT_PUBLIC_ARRANGER_DATATABLE_4_API,
 	NEXT_PUBLIC_ARRANGER_DATATABLE_5_API,
+	NEXT_PUBLIC_ARRANGER_DATATABLE_6_API,
 	NEXT_PUBLIC_ARRANGER_MOLECULAR_DATA_API,
 	NEXT_PUBLIC_SONG_API,
 	NEXT_PUBLIC_LYRIC_API,
@@ -94,6 +95,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		} else if (req.url?.startsWith(INTERNAL_API_PROXY.DATATABLE_5_ARRANGER)) {
 			path = removeFromPath(req?.url, INTERNAL_API_PROXY.DATATABLE_5_ARRANGER);
 			target = NEXT_PUBLIC_ARRANGER_DATATABLE_5_API;
+		} else if (req.url?.startsWith(INTERNAL_API_PROXY.DATATABLE_6_ARRANGER)) {
+			path = removeFromPath(req?.url, INTERNAL_API_PROXY.DATATABLE_6_ARRANGER);
+			target = NEXT_PUBLIC_ARRANGER_DATATABLE_6_API;
 		}
 		// Handle Service API requests
 		else if (path?.startsWith('/api/song/')) {

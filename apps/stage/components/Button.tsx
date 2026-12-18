@@ -1,4 +1,4 @@
-import React, { ReactNode, ReactNodeArray } from 'react';
+import React, { ReactNode } from 'react';
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 
@@ -41,7 +41,7 @@ export const ButtonElement = styled(UnStyledButton)`
 `;
 
 interface ButtonProps {
-  children?: ReactNode | ReactNodeArray;
+  children?: ReactNode;
   disabled?: boolean;
   onClick?: (
     e: React.SyntheticEvent<HTMLButtonElement>,

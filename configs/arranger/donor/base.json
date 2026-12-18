@@ -1,4 +1,5 @@
 {
+  "description": "ARGO Clinical Data: test records in the ICGC ARGO data model, one per donor, with vital status, diagnoses, specimens and samples, treatments and follow-ups (ICGC ARGO). Sex is recorded on each sample registration, as sample_registration.gender.",
   "documentType": "records",
   "esIndex": "donor-index"
 }

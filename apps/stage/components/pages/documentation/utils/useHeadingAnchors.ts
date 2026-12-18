@@ -22,7 +22,7 @@ async function copyToClipboard(text: string): Promise<boolean> {
 }
 
 export function useHeadingAnchors(
-	contentRef: RefObject<HTMLDivElement>,
+	contentRef: RefObject<HTMLDivElement | null>,
 	currentSection: DocumentationSection | null,
 ): void {
 	useEffect(() => {

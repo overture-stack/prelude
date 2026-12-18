@@ -36,6 +36,9 @@
           "entrez_gene_id": {
             "type": "integer"
           },
+          "ensembl_id": {
+            "type": "keyword"
+          },
           "number_of_samples_mutated_at_gene": {
             "type": "integer"
           },

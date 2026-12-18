@@ -1,0 +1,5 @@
+{
+  "description": "Protein Abundance: each gene's protein abundance in normal human tissues (PaxDb). One record per gene per tissue; abundance_ppm is parts per million of the tissue's protein, and tissue is an upper-case name such as PROSTATE_GLAND or LIVER. Use it to compare a protein's abundance across tissues.",
+  "documentType": "records",
+  "esIndex": "protein_abundance-index"
+}

@@ -45,8 +45,8 @@ const HeroBanner = ({
 				justify-content: flex-start;
 				align-items: center;
 				width: 100%;
-				height: ${height}px;
-				padding: 20px;
+				${fixed ? `height: ${height}px;` : `min-height: ${height}px;`}
+				padding: ${fixed ? '20px' : '32px 20px'};
 				position: ${fixed ? 'fixed' : 'relative'};
 				top: ${fixed ? '60' : 'auto'};
 				left: 0;
@@ -55,13 +55,13 @@ const HeroBanner = ({
 				overflow: hidden;
 
 				@media (max-width: 768px) {
-					padding: 15px;
-					height: ${height - 10}px;
+					padding: ${fixed ? '15px' : '24px 15px'};
+					${fixed ? `height: ${height - 10}px;` : `min-height: ${height - 10}px;`}
 				}
 
 				@media (max-width: 480px) {
-					padding: 12px 15px;
-					height: ${height - 20}px;
+					padding: ${fixed ? '12px 15px' : '20px 15px'};
+					${fixed ? `height: ${height - 20}px;` : `min-height: ${height - 20}px;`}
 				}
 			`}
 		>
@@ -74,10 +74,10 @@ const HeroBanner = ({
 					flex-direction: column;
 					width: 100%;
 					max-width: 1550px;
-					padding-left: 1.5rem;
+					padding: 0 1.5rem;
 
 					@media (max-width: 768px) {
-						padding-left: 1rem;
+						padding: 0 1rem;
 					}
 				`}
 			>
@@ -144,10 +144,11 @@ const HeroBanner = ({
 					<p
 						css={css`
 							font-size: 15px;
-							margin-top: 6px;
+							margin-top: 8px;
 							margin-bottom: 0;
 							font-weight: normal;
-							max-width: 650px;
+							max-width: 720px;
+							line-height: 1.5;
 							opacity: 0.9;
 							text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75), 0 2px 12px rgba(0, 0, 0, 0.45);
 

@@ -17,10 +17,14 @@ apps/stage/.env.schema
 data
 setup
 
-# ── Vendored Arranger submodule: reference only, except its docs/ tree, ─ #
-# ── which the Stage image copies into public/docs/arranger.              ─ #
+# ── Vendored Arranger submodule: reference only ──────────────────────── #
 apps/arranger
-!apps/arranger/docs
+
+# ── CRE submodule: run on the host by `make cre`, never built into an image ─ #
+apps/cre
+
+# ── QA results from the make eval targets: host-only, hold dataset records ─ #
+qa-results
 
 # NOTE: docs/ and configs/lectern/ are intentionally NOT excluded.
 # The Dockerfile copies them into public/docs and public/dictionary inside the image.

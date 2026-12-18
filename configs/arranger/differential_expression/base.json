@@ -1,0 +1,5 @@
+{
+  "description": "Differential Expression: each gene's expression in tumour against normal samples, per cancer type (TCGA, DESeq2). One record per gene per cancer type; cancer_type is a TCGA study code such as BRCA or PRAD. log2foldchange above 0 means higher in tumour; padj is the adjusted p-value.",
+  "documentType": "records",
+  "esIndex": "differential_expression-index"
+}

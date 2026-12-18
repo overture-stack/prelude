@@ -1,0 +1,212 @@
+diff --git a/node_modules/recompose/dist/Recompose.cjs.js b/node_modules/recompose/dist/Recompose.cjs.js
+index d3e492e..94f995b 100644
+--- a/node_modules/recompose/dist/Recompose.cjs.js
++++ b/node_modules/recompose/dist/Recompose.cjs.js
+@@ -6,6 +6,10 @@ function _interopDefault (ex) { return (ex && (typeof ex === 'object') && 'defau
+ 
+ var React = require('react');
+ var React__default = _interopDefault(React);
++// React 19 removed createFactory; same behaviour as React 18's implementation
++var createFactory = function createFactory(type) {
++  return React.createElement.bind(null, type);
++};
+ var _extends = _interopDefault(require('@babel/runtime/helpers/extends'));
+ var shallowEqual = _interopDefault(require('fbjs/lib/shallowEqual'));
+ var _inheritsLoose = _interopDefault(require('@babel/runtime/helpers/inheritsLoose'));
+@@ -47,7 +51,7 @@ var wrapDisplayName = function wrapDisplayName(BaseComponent, hocName) {
+ 
+ var mapProps = function mapProps(propsMapper) {
+   return function (BaseComponent) {
+-    var factory = React.createFactory(BaseComponent);
++    var factory = createFactory(BaseComponent);
+ 
+     var MapProps = function MapProps(props) {
+       return factory(propsMapper(props));
+@@ -91,7 +95,7 @@ var pick = function pick(obj, keys) {
+ 
+ var withPropsOnChange = function withPropsOnChange(shouldMapOrKeys, propsMapper) {
+   return function (BaseComponent) {
+-    var factory = React.createFactory(BaseComponent);
++    var factory = createFactory(BaseComponent);
+     var shouldMap = typeof shouldMapOrKeys === 'function' ? shouldMapOrKeys : function (props, nextProps) {
+       return !shallowEqual(pick(props, shouldMapOrKeys), pick(nextProps, shouldMapOrKeys));
+     };
+@@ -165,7 +169,7 @@ var mapValues = function mapValues(obj, func) {
+ 
+ var withHandlers = function withHandlers(handlers) {
+   return function (BaseComponent) {
+-    var factory = React.createFactory(BaseComponent);
++    var factory = createFactory(BaseComponent);
+ 
+     var WithHandlers =
+     /*#__PURE__*/
+@@ -214,14 +218,18 @@ var withHandlers = function withHandlers(handlers) {
+ 
+ var defaultProps = function defaultProps(props) {
+   return function (BaseComponent) {
+-    var factory = React.createFactory(BaseComponent);
++    var factory = createFactory(BaseComponent);
+ 
++    // React 19 ignores defaultProps on function components, so apply them here,
++    // with React's rule: a default fills a prop that is undefined.
+     var DefaultProps = function DefaultProps(ownerProps) {
+-      return factory(ownerProps);
++      var merged = {};
++      var key;
++      for (key in ownerProps) merged[key] = ownerProps[key];
++      for (key in props) if (merged[key] === undefined) merged[key] = props[key];
++      return factory(merged);
+     };
+ 
+-    DefaultProps.defaultProps = props;
+-
+     if (process.env.NODE_ENV !== 'production') {
+       return setDisplayName(wrapDisplayName(BaseComponent, 'defaultProps'))(DefaultProps);
+     }
+@@ -292,7 +300,7 @@ var renameProps = function renameProps(nameMap) {
+ 
+ var flattenProp = function flattenProp(propName) {
+   return function (BaseComponent) {
+-    var factory = React.createFactory(BaseComponent);
++    var factory = createFactory(BaseComponent);
+ 
+     var FlattenProp = function FlattenProp(props) {
+       return factory(_extends({}, props, props[propName]));
+@@ -308,7 +316,7 @@ var flattenProp = function flattenProp(propName) {
+ 
+ var withState = function withState(stateName, stateUpdaterName, initialState) {
+   return function (BaseComponent) {
+-    var factory = React.createFactory(BaseComponent);
++    var factory = createFactory(BaseComponent);
+ 
+     var WithState =
+     /*#__PURE__*/
+@@ -360,7 +368,7 @@ var withState = function withState(stateName, stateUpdaterName, initialState) {
+ 
+ var withStateHandlers = function withStateHandlers(initialState, stateUpdaters) {
+   return function (BaseComponent) {
+-    var factory = React.createFactory(BaseComponent);
++    var factory = createFactory(BaseComponent);
+ 
+     var WithStateHandlers =
+     /*#__PURE__*/
+@@ -417,7 +425,7 @@ var noop = function noop() {};
+ 
+ var withReducer = function withReducer(stateName, dispatchName, reducer, initialState) {
+   return function (BaseComponent) {
+-    var factory = React.createFactory(BaseComponent);
++    var factory = createFactory(BaseComponent);
+ 
+     var WithReducer =
+     /*#__PURE__*/
+@@ -498,11 +506,11 @@ var branch = function branch(test, left, right) {
+ 
+     var Branch = function Branch(props) {
+       if (test(props)) {
+-        leftFactory = leftFactory || React.createFactory(left(BaseComponent));
++        leftFactory = leftFactory || createFactory(left(BaseComponent));
+         return leftFactory(props);
+       }
+ 
+-      rightFactory = rightFactory || React.createFactory(right(BaseComponent));
++      rightFactory = rightFactory || createFactory(right(BaseComponent));
+       return rightFactory(props);
+     };
+ 
+@@ -516,7 +524,7 @@ var branch = function branch(test, left, right) {
+ 
+ var renderComponent = function renderComponent(Component) {
+   return function (_) {
+-    var factory = React.createFactory(Component);
++    var factory = createFactory(Component);
+ 
+     var RenderComponent = function RenderComponent(props) {
+       return factory(props);
+@@ -554,7 +562,7 @@ var renderNothing = function renderNothing(_) {
+ 
+ var shouldUpdate = function shouldUpdate(test) {
+   return function (BaseComponent) {
+-    var factory = React.createFactory(BaseComponent);
++    var factory = createFactory(BaseComponent);
+ 
+     var ShouldUpdate =
+     /*#__PURE__*/
+@@ -635,7 +643,7 @@ var onlyUpdateForPropTypes = function onlyUpdateForPropTypes(BaseComponent) {
+ 
+ var withContext = function withContext(childContextTypes, getChildContext) {
+   return function (BaseComponent) {
+-    var factory = React.createFactory(BaseComponent);
++    var factory = createFactory(BaseComponent);
+ 
+     var WithContext =
+     /*#__PURE__*/
+@@ -679,7 +687,7 @@ var withContext = function withContext(childContextTypes, getChildContext) {
+ 
+ var getContext = function getContext(contextTypes) {
+   return function (BaseComponent) {
+-    var factory = React.createFactory(BaseComponent);
++    var factory = createFactory(BaseComponent);
+ 
+     var GetContext = function GetContext(ownerProps, context) {
+       return factory(_extends({}, ownerProps, context));
+@@ -697,7 +705,7 @@ var getContext = function getContext(contextTypes) {
+ 
+ var lifecycle = function lifecycle(spec) {
+   return function (BaseComponent) {
+-    var factory = React.createFactory(BaseComponent);
++    var factory = createFactory(BaseComponent);
+ 
+     if (process.env.NODE_ENV !== 'production' && spec.hasOwnProperty('render')) {
+       console.error('lifecycle() does not support the render method; its behavior is to ' + 'pass all props and state to the base component.');
+@@ -864,7 +872,7 @@ var nest = function nest() {
+     Components[_key] = arguments[_key];
+   }
+ 
+-  var factories = Components.map(React.createFactory);
++  var factories = Components.map(createFactory);
+ 
+   var Nest = function Nest(_ref) {
+     var children = _ref.children,
+@@ -1008,7 +1016,7 @@ var mapPropsStreamWithConfig = function mapPropsStreamWithConfig(config$$1) {
+   });
+   return function (transform) {
+     return function (BaseComponent) {
+-      var factory = React.createFactory(BaseComponent);
++      var factory = createFactory(BaseComponent);
+       var fromESObservable = config$$1.fromESObservable,
+           toESObservable = config$$1.toESObservable;
+       return componentFromStream$$1(function (props$) {
+diff --git a/node_modules/recompose/dist/Recompose.esm.js b/node_modules/recompose/dist/Recompose.esm.js
+index 7ac4c2f..086e5ee 100644
+--- a/node_modules/recompose/dist/Recompose.esm.js
++++ b/node_modules/recompose/dist/Recompose.esm.js
+@@ -1,4 +1,8 @@
+-import React, { createFactory, Component, createElement } from 'react';
++import React, { Component, createElement } from 'react';
++// React 19 removed createFactory; same behaviour as React 18's implementation
++var createFactory = function createFactory(type) {
++  return createElement.bind(null, type);
++};
+ import _extends from '@babel/runtime/helpers/esm/extends';
+ import shallowEqual from 'fbjs/lib/shallowEqual';
+ import _inheritsLoose from '@babel/runtime/helpers/esm/inheritsLoose';
+@@ -209,12 +213,16 @@ var defaultProps = function defaultProps(props) {
+   return function (BaseComponent) {
+     var factory = createFactory(BaseComponent);
+ 
++    // React 19 ignores defaultProps on function components, so apply them here,
++    // with React's rule: a default fills a prop that is undefined.
+     var DefaultProps = function DefaultProps(ownerProps) {
+-      return factory(ownerProps);
++      var merged = {};
++      var key;
++      for (key in ownerProps) merged[key] = ownerProps[key];
++      for (key in props) if (merged[key] === undefined) merged[key] = props[key];
++      return factory(merged);
+     };
+ 
+-    DefaultProps.defaultProps = props;
+-
+     if (process.env.NODE_ENV !== 'production') {
+       return setDisplayName(wrapDisplayName(BaseComponent, 'defaultProps'))(DefaultProps);
+     }

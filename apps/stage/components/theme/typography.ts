@@ -21,8 +21,13 @@
 
 import { css } from '@emotion/react';
 
+// The design system's fonts: Open Sans for text, Lato for headings (theme.config.json can change both)
 const baseFont = css`
-	font-family: var(--stage-font-base, 'Lato', sans-serif);
+	font-family: var(--stage-font-base, 'Open Sans', sans-serif);
+`;
+
+const headingFont = css`
+	font-family: var(--stage-font-heading, 'Lato', sans-serif);
 `;
 
 const regular = css`
@@ -46,7 +51,7 @@ const button = css`
 `;
 
 const heading = css`
-	${baseFont}
+	${headingFont}
 	font-size: 18px;
 	font-weight: bold;
 	font-style: normal;

@@ -6,6 +6,25 @@
 import fs from 'fs';
 import path from 'path';
 import { marked } from 'marked';
+import hljs from 'highlight.js';
+
+// ─── Syntax highlighting ─────────────────────────────────────────────────────
+
+// Code blocks are highlighted here, at build time, so pages ship coloured HTML and no
+// highlighter runs in the browser. A block whose language highlight.js doesn't know, or
+// with no language, renders as plain text; mermaid blocks are left for the diagram renderer.
+hljs.registerAliases(['env', 'dotenv'], { languageName: 'bash' });
+
+marked.use({
+	renderer: {
+		code({ text, lang }) {
+			const language = (lang ?? '').trim().split(/\s+/)[0].toLowerCase();
+			if (!language || language === 'mermaid' || !hljs.getLanguage(language)) return false;
+			const highlighted = hljs.highlight(text.replace(/\n$/, ''), { language, ignoreIllegals: true }).value;
+			return `<pre><code class="hljs language-${language}">${highlighted}\n</code></pre>\n`;
+		},
+	},
+});
 
 // Custom ID generation function to match our TOC links
 function generateHeadingId(text: string): string {
@@ -20,6 +39,8 @@ export interface DocumentationSection {
 	order: number;
 	filePath: string;
 	category: string;
+	/** The category's display label from docs.config.json (summary loader only). */
+	categoryLabel?: string;
 }
 
 export interface DocumentationHeading {
@@ -324,6 +345,7 @@ export async function loadDocumentationSectionsSummary(): Promise<Omit<Documenta
 
 	const config = loadDocsConfig(docsDirectory);
 	const categories = getCategoryOrder(docsDirectory, config);
+	const labels: Record<string, string> = Object.fromEntries((config?.categories ?? []).map((c) => [c.id, c.label]));
 	const allSections: Omit<DocumentationSection, 'content' | 'htmlContent'>[] = [];
 
 	for (const category of categories) {
@@ -344,6 +366,7 @@ export async function loadDocumentationSectionsSummary(): Promise<Omit<Documenta
 				order,
 				filePath: `${category}/${relPath}`,
 				category,
+				categoryLabel: labels[category] ?? category,
 			};
 		});
 

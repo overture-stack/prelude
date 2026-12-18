@@ -4,15 +4,17 @@ import { createRef, ReactElement } from 'react';
 
 import { getConfig } from '../../global/config';
 import {
-	ARRANGER_GQL_CORRELATION,
+	ARRANGER_GQL_DIFFERENTIAL_EXPRESSION,
 	ARRANGER_GQL_EXPRESSION,
 	ARRANGER_GQL_MUTATION,
 	ARRANGER_GQL_PROTEIN,
+	ARRANGER_GQL_PROTEIN_ABUNDANCE,
 	ARRANGER_INTROSPECTION,
-	ARRANGER_INTROSPECTION_CORRELATION,
+	ARRANGER_INTROSPECTION_DIFFERENTIAL_EXPRESSION,
 	ARRANGER_INTROSPECTION_EXPRESSION,
 	ARRANGER_INTROSPECTION_MUTATION,
 	ARRANGER_INTROSPECTION_PROTEIN,
+	ARRANGER_INTROSPECTION_PROTEIN_ABUNDANCE,
 	ARRANGER_INTROSPECTION_SQON,
 	INTERNAL_PATHS,
 } from '../../global/utils/constants';
@@ -25,7 +27,7 @@ import DictionaryDropdown from './DictionaryDropdown';
 import DocumentationDropdown from './DocumentationDropdown';
 import Dropdown from './Dropdown';
 import FlyoutMenuItem from './FlyoutMenuItem';
-import { StyledListLink } from './styles';
+import { navItemStyles, StyledListLink } from './styles';
 
 export const navBarRef = createRef<HTMLDivElement>();
 
@@ -37,12 +39,14 @@ const NavBar = (): ReactElement => {
 		<div
 			ref={navBarRef}
 			css={css`
+				/* The CRE mocks' Main Nav (Figma CRE file, Local components, 497:20572) */
 				display: flex;
+				align-items: center;
 				justify-content: flex-start;
 				height: ${theme.dimensions.navbar.height}px;
-				background: ${theme.colors.white};
-				background-size: 281px;
-				${theme.shadow.default};
+				padding: 0 19px;
+				background: ${theme.tokens.background};
+				border-bottom: 1px solid ${theme.tokens.border};
 				position: fixed;
 				top: 0;
 				left: 0;
@@ -53,184 +57,86 @@ const NavBar = (): ReactElement => {
 				box-sizing: border-box;
 			`}
 		>
-			<div
+			<InternalLink
+				path={INTERNAL_PATHS.HOME}
 				css={css`
 					display: flex;
 					align-items: center;
-					margin-left: 16px;
-					cursor: pointer;
+					gap: 12px;
+					flex-shrink: 0;
+					text-decoration: none;
+					${theme.typography.heading};
+					color: ${theme.tokens.foreground};
 				`}
 			>
-				<InternalLink path={INTERNAL_PATHS.HOME}>
-					<a
-						css={(theme) => css`
-							display: flex;
-							align-items: center;
-							text-decoration: none;
-							${theme.typography.heading};
-							color: ${theme.colors.accent_dark};
-						`}
-					>
-						<img
-							src={labIcon.src}
-							alt="Prelude Logo"
-							css={css`
-								width: ${theme.dimensions.labIcon.width}px;
-								height: auto;
-								margin-left: 30px;
-								@media (max-width: 425px) {
-									display: none;
-								}
-							`}
-						/>
-						<span
-							css={css`
-								color: ${theme.colors.black};
-								text: ${theme.typography.button};
-								padding-left: 30px;
-								white-space: nowrap;
-								@media (max-width: 884px) {
-									display: none;
-								}
-							`}
-						>
-							{NEXT_PUBLIC_LAB_NAME}
-						</span>
-					</a>
-				</InternalLink>
-			</div>
-			<div
-				css={css`
-					display: flex;
-					margin-left: 30px;
-					margin-top: 0px;
-					align-items: center;
-					justify-content: space-between;
-					width: 100%;
-					a {
-						text-decoration: none;
-					}
-				`}
-			>
-				<div
+				<img
+					src={labIcon.src}
+					alt="Prelude Logo"
 					css={css`
-						display: flex;
-						align-items: center;
-						height: 100%;
-						width: 100%;
-						color: ${theme.colors.black};
+						width: ${theme.dimensions.labIcon.width}px;
+						height: auto;
+						@media (max-width: 425px) {
+							display: none;
+						}
+					`}
+				/>
+				<span
+					css={css`
+						white-space: nowrap;
+						@media (max-width: 884px) {
+							display: none;
+						}
 					`}
 				>
-					<div
-						css={(theme) => css`
-							display: flex;
-							align-items: center;
-							justify-content: center;
-							width: 144px;
-							background-color: ${theme.colors.white};
-							height: 100%;
-							&:hover {
-								background-color: ${theme.colors.grey_2};
-							}
-							border-right: 2px solid ${theme.colors.white};
-							margin: 0;
-						`}
-					>
-						<DataTablesDropdown />
-					</div>
-					<div
-						css={(theme) => css`
-							display: flex;
-							align-items: center;
-							justify-content: center;
-							width: 144px;
-							background-color: ${theme.colors.white};
-							height: 100%;
-							&:hover {
-								background-color: ${theme.colors.grey_2};
-							}
-							border-right: 2px solid ${theme.colors.white};
-							margin: 0;
-						`}
-					>
-						<DictionaryDropdown />
-					</div>
-					<div
-						css={(theme) => css`
-							display: flex;
-							align-items: center;
-							justify-content: center;
-							width: 160px;
-							background-color: ${theme.colors.white};
-							height: 100%;
-							&:hover {
-								background-color: ${theme.colors.grey_2};
-							}
-							border-right: 2px solid ${theme.colors.white};
-							margin: 0;
-						`}
-					>
-						<DocumentationDropdown />
-					</div>
-					<div
-						css={(theme) => css`
-							display: flex;
-							align-items: center;
-							justify-content: center;
-							width: 180px;
-							background-color: ${theme.colors.white};
-							height: 100%;
-							&:hover {
-								background-color: ${theme.colors.grey_2};
-							}
-							border-right: 2px solid ${theme.colors.white};
-							margin: 0;
-						`}
-					>
-						<Dropdown
-							css={css`
-								width: 100%;
-								height: 100%;
-								display: flex;
-								align-items: center;
-								justify-content: center;
-								color: ${theme.colors.accent_dark};
-								font-size: 14px;
-								font-weight: bold;
-							`}
-							data={[
-								<StyledListLink href={ARRANGER_INTROSPECTION} target="_blank" rel="noopener noreferrer">
-									Server Introspection
-								</StyledListLink>,
-								<StyledListLink href={ARRANGER_INTROSPECTION_SQON} target="_blank" rel="noopener noreferrer">
-									SQON Introspection
-								</StyledListLink>,
-								<FlyoutMenuItem
-									label="Field Definitions"
-									items={[
-										{ label: 'Correlation', href: ARRANGER_INTROSPECTION_CORRELATION },
-										{ label: 'Mutation', href: ARRANGER_INTROSPECTION_MUTATION },
-										{ label: 'Expression', href: ARRANGER_INTROSPECTION_EXPRESSION },
-										{ label: 'Protein', href: ARRANGER_INTROSPECTION_PROTEIN },
-									]}
-								/>,
-								<FlyoutMenuItem
-									label="GraphQL Playground"
-									items={[
-										{ label: 'Correlation', href: ARRANGER_GQL_CORRELATION },
-										{ label: 'Mutation', href: ARRANGER_GQL_MUTATION },
-										{ label: 'Expression', href: ARRANGER_GQL_EXPRESSION },
-										{ label: 'Protein', href: ARRANGER_GQL_PROTEIN },
-									]}
-								/>,
-							]}
-							label="Developer Tools"
-							urls={[]}
-						/>
-					</div>
-				</div>
+					{NEXT_PUBLIC_LAB_NAME}
+				</span>
+			</InternalLink>
 
-			</div>
+			<nav
+				css={css`
+					display: flex;
+					align-items: center;
+					gap: 4px;
+					margin-left: 51px;
+				`}
+			>
+				<DataTablesDropdown />
+				<DictionaryDropdown />
+				<DocumentationDropdown />
+				<Dropdown
+					css={navItemStyles(theme)}
+					data={[
+						<StyledListLink href={ARRANGER_INTROSPECTION} target="_blank" rel="noopener noreferrer">
+							Server Introspection
+						</StyledListLink>,
+						<StyledListLink href={ARRANGER_INTROSPECTION_SQON} target="_blank" rel="noopener noreferrer">
+							SQON Introspection
+						</StyledListLink>,
+						<FlyoutMenuItem
+							label="Field Definitions"
+							items={[
+								{ label: 'Differential Expression', href: ARRANGER_INTROSPECTION_DIFFERENTIAL_EXPRESSION },
+								{ label: 'Mutation', href: ARRANGER_INTROSPECTION_MUTATION },
+								{ label: 'Expression', href: ARRANGER_INTROSPECTION_EXPRESSION },
+								{ label: 'Protein', href: ARRANGER_INTROSPECTION_PROTEIN },
+								{ label: 'Protein Abundance', href: ARRANGER_INTROSPECTION_PROTEIN_ABUNDANCE },
+							]}
+						/>,
+						<FlyoutMenuItem
+							label="GraphQL Playground"
+							items={[
+								{ label: 'Differential Expression', href: ARRANGER_GQL_DIFFERENTIAL_EXPRESSION },
+								{ label: 'Mutation', href: ARRANGER_GQL_MUTATION },
+								{ label: 'Expression', href: ARRANGER_GQL_EXPRESSION },
+								{ label: 'Protein', href: ARRANGER_GQL_PROTEIN },
+								{ label: 'Protein Abundance', href: ARRANGER_GQL_PROTEIN_ABUNDANCE },
+							]}
+						/>,
+					]}
+					label="Developer Tools"
+					urls={[]}
+				/>
+			</nav>
 		</div>
 	);
 };

@@ -19,14 +19,27 @@
  *
  */
 
+import { shadows, sizes } from '../../design-tokens/tokens';
+import { resolveTokens } from '../../lib/designTokens';
 import colors from './colors';
 import components from './components';
 import typography from './typography';
 import shadow from './shadow';
 import dimensions from './dimensions';
 
+/** The design system's radii, in px values ready for CSS */
+const radii = Object.fromEntries(
+	Object.entries(sizes)
+		.filter(([name]) => name.startsWith('radius-'))
+		.map(([name, px]) => [name.replace('radius-', ''), `${px}px`]),
+) as Record<'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full', string>;
+
 const defaultTheme = {
 	colors,
+	/** The design tokens by their design-system names (border, muted, surface-information, ...) */
+	tokens: resolveTokens(),
+	radii,
+	shadows,
 	typography,
 	shadow,
 	dimensions,

@@ -1,4 +1,5 @@
 {
+  "description": "mRNA Expression: average expression of each gene per cancer type across tumour samples (cBioPortal, TCGA). One record per gene per cancer type; cancer_type is a TCGA study code such as BRCA or PRAD. Tumour expression only; for protein levels in normal tissues, see protein_abundance.",
   "documentType": "records",
   "esIndex": "expression-index"
 }

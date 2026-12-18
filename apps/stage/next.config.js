@@ -1,9 +1,10 @@
 const path = require('path');
-const withPlugins = require('next-compose-plugins');
 const { patchWebpackConfig: patchForGlobalCSS } = require('next-global-css');
-const withTranspileModules = require('next-transpile-modules')(['@overture-stack/lectern-ui']);
 
-module.exports = withPlugins([withTranspileModules], {
+/** @type {import('next').NextConfig} */
+module.exports = {
+	// lectern-ui ships untranspiled ESM; replaces the next-transpile-modules plugin
+	transpilePackages: ['@overture-stack/lectern-ui'],
 	typescript: {
 		ignoreBuildErrors: true,
 	},
@@ -48,14 +49,10 @@ module.exports = withPlugins([withTranspileModules], {
 			return rule;
 		});
 
-		// For production builds, disable minification since mermaid uses class static blocks
-		// which are not compatible with the version of Terser in Next.js 12
-		if (process.env.NODE_ENV === 'production') {
-			config.optimization.minimize = false;
-		} else {
-			config.optimization.minimize = false;
-		}
+		// Minification stays on: it was turned off for Next.js 12, whose Terser could not parse
+		// mermaid's class static blocks; Next.js 15 minifies with SWC, which can.
 
+		// lectern-ui imports CSS from inside node_modules, which Next.js rejects without this patch
 		return patchForGlobalCSS(config, options);
 	},
 	publicRuntimeConfig: {
@@ -131,6 +128,19 @@ module.exports = withPlugins([withTranspileModules], {
 		NEXT_PUBLIC_ENABLE_DATATABLE_5_QUICKSEARCH: process.env.NEXT_PUBLIC_ENABLE_DATATABLE_5_QUICKSEARCH,
 		NEXT_PUBLIC_DATATABLE_5_EXPORT_ROW_ID_FIELD: process.env.NEXT_PUBLIC_DATATABLE_5_EXPORT_ROW_ID_FIELD,
 
+		// DATATABLE_6
+		NEXT_PUBLIC_ARRANGER_DATATABLE_6_API: process.env.NEXT_PUBLIC_ARRANGER_DATATABLE_6_API,
+		NEXT_PUBLIC_ARRANGER_DATATABLE_6_DOCUMENT_TYPE: process.env.NEXT_PUBLIC_ARRANGER_DATATABLE_6_DOCUMENT_TYPE,
+		NEXT_PUBLIC_ARRANGER_DATATABLE_6_INDEX: process.env.NEXT_PUBLIC_ARRANGER_DATATABLE_6_INDEX,
+		NEXT_PUBLIC_ARRANGER_DATATABLE_6_CARDINALITY_PRECISION_THRESHOLD:
+			process.env.NEXT_PUBLIC_ARRANGER_DATATABLE_6_CARDINALITY_PRECISION_THRESHOLD || 3000,
+		NEXT_PUBLIC_ARRANGER_DATATABLE_6_MANIFEST_COLUMNS:
+			process.env.NEXT_PUBLIC_ARRANGER_DATATABLE_6_MANIFEST_COLUMNS || '',
+		NEXT_PUBLIC_ARRANGER_DATATABLE_6_MAX_BUCKET_COUNTS:
+			process.env.NEXT_PUBLIC_ARRANGER_DATATABLE_6_MAX_BUCKET_COUNTS || 1000,
+		NEXT_PUBLIC_ENABLE_DATATABLE_6_QUICKSEARCH: process.env.NEXT_PUBLIC_ENABLE_DATATABLE_6_QUICKSEARCH,
+		NEXT_PUBLIC_DATATABLE_6_EXPORT_ROW_ID_FIELD: process.env.NEXT_PUBLIC_DATATABLE_6_EXPORT_ROW_ID_FIELD,
+
 		// Song
 		NEXT_PUBLIC_SONG_API: process.env.NEXT_PUBLIC_SONG_API || 'http://localhost:8080',
 		NEXT_PUBLIC_LYRIC_API: process.env.NEXT_PUBLIC_LYRIC_API || 'http://localhost:3030',
@@ -170,10 +180,6 @@ module.exports = withPlugins([withTranspileModules], {
 		NEXT_PUBLIC_ENABLE_MOLECULAR_QUICKSEARCH: process.env.NEXT_PUBLIC_ENABLE_MOLECULAR_QUICKSEARCH,
 	},
 	assetPrefix: process.env.ASSET_PREFIX || '',
-	optimizeFonts: false,
-	experimental: {
-		esmExternals: 'loose',
-	},
 	async headers() {
 		const allowedOrigin = process.env.CORS_ALLOWED_ORIGIN || '*';
 		return [
@@ -209,4 +215,4 @@ module.exports = withPlugins([withTranspileModules], {
 			},
 		];
 	},
-});
+};

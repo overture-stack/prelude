@@ -104,7 +104,7 @@ const FlyoutMenuItem = ({ label, items }: { label: string; items: FlyoutItem[] }
 						css={css`
 							background: ${theme.colors.white};
 							box-shadow: 0 8px 21px 0 rgba(0, 0, 0, 0.1), 0 2px 4px 0 rgba(0, 0, 0, 0.1);
-							font-family: var(--stage-font-base, 'Lato', sans-serif);
+							font-family: var(--stage-font-base, 'Open Sans', sans-serif);
 							list-style: none;
 							margin: 0;
 							min-width: 200px;

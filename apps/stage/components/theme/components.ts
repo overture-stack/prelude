@@ -19,9 +19,7 @@
  *
  */
 
-import colors from '@/components/theme/colors';
-
-type Colors = typeof colors;
+import type { StageColors as Colors } from '@/components/theme/colors';
 
 const components = (colors: Colors) => ({
 	Input: {

@@ -25,9 +25,11 @@ import { ThemeProvider } from '@emotion/react';
 import { AuthProvider } from '../global/hooks/useAuthContext';
 import { PageContext } from '../global/hooks/usePageContext';
 import { ClientSideGetInitialPropsContext } from '../global/utils/pages/types';
-import { ThemeConfig, applyThemeConfig } from '../lib/themeConfig';
+import { ThemeConfig, applyThemeConfig, getThemeConfigCss } from '../lib/themeConfig';
 
 import defaultTheme from './theme';
+import { Toaster } from './ui/sonner';
+import { googleFontsUrl as defaultFontsUrl } from '../design-tokens/tokens';
 
 const Root = ({
 	children,
@@ -41,9 +43,15 @@ const Root = ({
 	themeConfig?: ThemeConfig;
 }) => {
 	const theme = useMemo(() => applyThemeConfig(defaultTheme, themeConfig), [themeConfig]);
+	// theme.config.json's token overrides as CSS variables, for Tailwind and the shadcn components
+	const tokenOverridesCss = useMemo(() => getThemeConfigCss(themeConfig), [themeConfig]);
 
-	const fontFamily = themeConfig?.fonts?.base;
-	const googleFontsUrl = themeConfig?.fonts?.googleFontsUrl;
+	// Font family names are written into CSS, so only plain names are used
+	const fontName = (name?: string) => (name && /^[A-Za-z0-9 ]+$/.test(name) ? name : undefined);
+	const fontFamily = fontName(themeConfig?.fonts?.base);
+	const headingFontFamily = fontName(themeConfig?.fonts?.heading);
+	const configFontsUrl = themeConfig?.fonts?.googleFontsUrl;
+	const googleFontsUrl = configFontsUrl && configFontsUrl !== defaultFontsUrl ? configFontsUrl : undefined;
 
 	return (
 		<>
@@ -56,6 +64,7 @@ const Root = ({
 			<style>
 				{`
         body {
+          font-family: var(--stage-font-base);
           margin: 0;
           position: absolute;
           top: 0px;
@@ -71,12 +80,18 @@ const Root = ({
           right: 0px;
         }
         ${fontFamily ? `:root { --stage-font-base: '${fontFamily}', sans-serif; }` : ''}
+        ${headingFontFamily ? `:root { --stage-font-heading: '${headingFontFamily}', sans-serif; }` : ''}
+        ${tokenOverridesCss}
       `}
 			</style>
 
 			<AuthProvider session={session}>
 				<PageContext.Provider value={pageContext}>
-					<ThemeProvider theme={theme}>{children}</ThemeProvider>
+					<ThemeProvider theme={theme}>
+						{children}
+						{/* shadcn's Sonner, for toast() anywhere in the app; light until dark mode is added */}
+						<Toaster theme="light" />
+					</ThemeProvider>
 				</PageContext.Provider>
 			</AuthProvider>
 		</>

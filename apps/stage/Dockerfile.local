@@ -21,6 +21,8 @@ WORKDIR /usr/src
 
 # Copy the entire stage directory content
 COPY --chown=node:node stage/package*.json ./
+# postinstall runs patch-package, which needs patches/ in place before the install
+COPY --chown=node:node stage/patches ./patches
 
 # Install dependencies
 RUN npm install

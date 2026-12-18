@@ -1,0 +1,72 @@
+/*
+ * Tailwind CSS v4 and the Overture Design System's tokens, for the shadcn/ui components.
+ *
+ * Tailwind's base reset ("preflight") is left out: it restyles plain elements across the
+ * page and would change Stage's Emotion components and Arranger's tables. Instead, the parts
+ * of it the shadcn components rely on are applied to those components only (below).
+ * Imported once, in pages/_app.tsx.
+ */
+
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+
+/* Only Stage's own source is scanned for class names */
+@source '../components';
+@source '../pages';
+@source '../lib';
+@source '../global';
+
+/* Generated from the Figma variables: CSS variables, Tailwind's spacing, radii and colours */
+@import './design-tokens.css';
+
+@theme inline {
+	/* the fonts set by theme.config.json (written by components/Root.tsx); the design
+	 * system's Open Sans and Lato by default (design-tokens.css) */
+	--font-sans: var(--stage-font-base);
+	--font-heading: var(--stage-font-heading);
+}
+
+/*
+ * Preflight, scoped to shadcn components: every shadcn component marks its elements with
+ * data-slot. :where() keeps the specificity at zero, so Tailwind utilities still win.
+ */
+@layer base {
+	:where([data-slot], [data-slot] *, [data-slot] ::before, [data-slot] ::after) {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+		border: 0 solid;
+	}
+
+	:where([data-slot]) {
+		font-family: var(--font-sans);
+		line-height: 1.5;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	:where(button[data-slot], [data-slot] button, input[data-slot], [data-slot] input) {
+		font: inherit;
+		letter-spacing: inherit;
+		color: inherit;
+		background-color: transparent;
+		border-radius: 0;
+		appearance: none;
+	}
+
+	:where(a[data-slot], [data-slot] a) {
+		color: inherit;
+		text-decoration: inherit;
+	}
+
+	:where([data-slot] svg) {
+		display: block;
+		vertical-align: middle;
+	}
+
+	:where([data-slot]) {
+		border-color: var(--border);
+		outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+	}
+}

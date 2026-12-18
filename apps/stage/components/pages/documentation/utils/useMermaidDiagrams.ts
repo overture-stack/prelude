@@ -103,7 +103,7 @@ function attachInteractions(viewer: HTMLElement, canvas: HTMLElement): () => voi
 }
 
 export function useMermaidDiagrams(
-	contentRef: RefObject<HTMLDivElement>,
+	contentRef: RefObject<HTMLDivElement | null>,
 	currentSection: DocumentationSection | null,
 ): void {
 	useEffect(() => {

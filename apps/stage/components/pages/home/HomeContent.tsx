@@ -37,8 +37,8 @@ const HomeContent = (): ReactElement => {
 		>
 			<WelcomeBanner disabled={true} />
 			<HeroBanner
-				title="Overture AI Development Portal"
-				description="Building trustworthy AI workflows for discovery over shared research data."
+				title="Internal QA Portal"
+				description="The test bed for QA on the CRE and the Arranger MCP server: fixed data, fixed questions, comparable runs."
 				breadcrumbs={[{ label: 'Home', href: '/' }]}
 				backgroundContent={heroBackground}
 				fixed={false}

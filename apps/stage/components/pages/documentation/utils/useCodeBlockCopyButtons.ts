@@ -2,7 +2,7 @@ import { RefObject, useEffect } from 'react';
 import { DocumentationSection } from '../../../../lib/documentation';
 
 export function useCodeBlockCopyButtons(
-	contentRef: RefObject<HTMLDivElement>,
+	contentRef: RefObject<HTMLDivElement | null>,
 	currentSection: DocumentationSection | null,
 ): void {
 	useEffect(() => {

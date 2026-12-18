@@ -21,6 +21,7 @@
 
 import { css, SerializedStyles } from '@emotion/react';
 import styled from '@emotion/styled';
+import { InternalLink } from '../Link';
 import defaultTheme from '../theme';
 
 export const linkStyles = (theme?: typeof defaultTheme): SerializedStyles => css`
@@ -55,6 +56,44 @@ export const linkStyles = (theme?: typeof defaultTheme): SerializedStyles => css
 	}
 `;
 
+/**
+ * A top-level navigation item, as the CRE mocks' Main Nav draws it (Figma CRE file,
+ * Local components, Main Nav 497:20572), but in 16px regular text rather than its 18px semibold, with 16px by 8px padding and an
+ * 8px radius, filled with primary-3 when it is the current section or its menu is open.
+ */
+export const navItemStyles = (theme: typeof defaultTheme): SerializedStyles => css`
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: auto;
+	height: auto;
+	margin: 0;
+	padding: 8px 16px;
+	border: none;
+	border-radius: ${theme.radii.md};
+	background: transparent;
+	font-family: var(--stage-font-base);
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 28px;
+	color: ${theme.tokens.foreground};
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+
+	&:hover,
+	&:focus-visible {
+		background-color: ${theme.tokens.accent};
+		color: ${theme.tokens.foreground};
+	}
+
+	&.active {
+		background-color: ${theme.tokens['primary-3']};
+		color: ${theme.tokens.foreground};
+	}
+`;
+
 export const newBadgeStyle = (theme?: typeof defaultTheme): SerializedStyles => css`
 	background: ${theme?.colors.warning};
 	color: ${theme?.colors.primary_dark};
@@ -72,8 +111,7 @@ export const StyledLink = styled.a`
 	${({ theme }: { theme?: typeof defaultTheme }) => linkStyles(theme)}
 `;
 
-export const StyledListLink = styled.a<{ theme?: typeof defaultTheme }>`
-	${({ theme }) => css`
+const listLinkStyles = (theme?: typeof defaultTheme): SerializedStyles => css`
 		align-items: center;
 		background-color: ${theme?.colors.white};
 		border-bottom: 1px solid ${theme?.colors.grey_2};
@@ -101,5 +139,13 @@ export const StyledListLink = styled.a<{ theme?: typeof defaultTheme }>`
 			color: ${theme?.colors.accent};
 			cursor: default;
 		}
-	`}
+	`;
+
+export const StyledListLink = styled.a<{ theme?: typeof defaultTheme }>`
+	${({ theme }) => listLinkStyles(theme)}
+`;
+
+// The same list item, as an internal (client-side) link
+export const StyledListInternalLink = styled(InternalLink)<{ theme?: typeof defaultTheme }>`
+	${({ theme }) => listLinkStyles(theme)}
 `;

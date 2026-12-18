@@ -3,7 +3,7 @@
 # Installs all dependencies (including devDeps) and compiles the Next.js   #
 # application. The build cache is removed before the runner copies output. #
 # ======================================================================== #
-FROM node:18-alpine AS builder
+FROM node:24-alpine AS builder
 
 ARG ASSET_PREFIX
 ENV ASSET_PREFIX=$ASSET_PREFIX
@@ -21,8 +21,10 @@ RUN apk --no-cache add shadow && \
 USER node
 WORKDIR /usr/src
 
-# Install all dependencies (full install runs prepare → ts-patch install)
+# Install all dependencies (full install runs prepare → ts-patch install, and
+# postinstall → patch-package, which needs patches/ in place before npm ci)
 COPY --chown=node:node apps/stage/package*.json ./
+COPY --chown=node:node apps/stage/patches ./patches
 RUN npm ci
 
 # Copy source and replace the docs/dictionary symlinks with the real directories
@@ -30,10 +32,6 @@ COPY --chown=node:node apps/stage ./
 RUN rm -f ./public/docs ./public/dictionary
 COPY --chown=node:node docs ./public/docs
 COPY --chown=node:node configs/lectern ./public/dictionary
-# docs/arranger is a symlink to the Arranger submodule's docs (../apps/arranger/docs),
-# which dangles once docs/ is copied here — replace it with the real submodule doc tree.
-RUN rm -f ./public/docs/arranger
-COPY --chown=node:node apps/arranger/docs ./public/docs/arranger
 
 # Build the Next.js app, then remove webpack build cache (~350 MB)
 # The cache is only useful for incremental rebuilds, not at runtime
@@ -44,7 +42,7 @@ RUN npm run build && rm -rf .next/cache
 # Installs production dependencies only and copies the compiled output.    #
 # devDependencies (TypeScript, ts-patch, jest, etc.) are never included.   #
 # ======================================================================== #
-FROM node:18-alpine AS runner
+FROM node:24-alpine AS runner
 
 ENV NEXT_TELEMETRY_DISABLED=1
 # Ensures next.config.js rewrites() route to internal Docker hostnames

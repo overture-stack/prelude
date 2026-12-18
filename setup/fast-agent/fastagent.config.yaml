@@ -1,0 +1,25 @@
+# fast-agent configuration for `make chat`: a terminal chat with a language model
+# connected to this demo's Arranger MCP server.
+#
+# Run it through `make chat`, which checks the prerequisites and sets every variable
+# below (fast-agent expands ${VAR} but has no default syntax). To use it directly:
+#   MCP_PORT=3100 CHAT_MODEL_URL=http://localhost:11434/v1 CHAT_MODEL_KEY=ollama \
+#     fast-agent go --config-path setup/fast-agent/fastagent.config.yaml \
+#     --servers arranger --model "generic.gemma4:e4b?max_tokens=8192"
+#
+# fast-agent is one tested way to try the demo, not the project's chosen chat app.
+# Host compatibility: https://docs.overture.bio/use/ai-assisted-data-discovery/connect-a-host
+
+# Any OpenAI-compatible model endpoint: Ollama by default, or an institutional server.
+generic:
+  base_url: ${CHAT_MODEL_URL}
+  api_key: ${CHAT_MODEL_KEY}
+
+mcp:
+  servers:
+    arranger:
+      transport: http
+      url: http://localhost:${MCP_PORT}/mcp
+      # The server asks you to confirm every query; `forms` shows it as a form.
+      elicitation:
+        mode: forms

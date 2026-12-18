@@ -24,8 +24,8 @@ export interface TableConfig {
 export const DATA_TABLE_GROUP_ORDER = ['ARGO Clinical', 'Drug Discovery'];
 
 export const tableConfigs: Record<string, TableConfig> = {
-	correlationTable: {
-		displayName: 'Correlation Data',
+	differentialExpressionTable: {
+		displayName: 'Differential Expression Data',
 		group: 'Drug Discovery',
 	},
 	mutationTable: {
@@ -38,6 +38,10 @@ export const tableConfigs: Record<string, TableConfig> = {
 	},
 	proteinTable: {
 		displayName: 'Protein Data',
+		group: 'Drug Discovery',
+	},
+	proteinAbundanceTable: {
+		displayName: 'Protein Abundance Data',
 		group: 'Drug Discovery',
 	},
 	donorTable: {

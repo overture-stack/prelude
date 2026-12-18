@@ -4,21 +4,16 @@ import cx from 'classnames';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { INTERNAL_PATHS } from '../../global/utils/constants';
-import { InternalLink } from '../Link';
 import Dropdown from './Dropdown';
-import { StyledListLink } from './styles';
-
-const CATEGORY_LABELS: Record<string, string> = {
-	user: 'User Guides',
-	developer: 'Developer Guides',
-	admin: 'Admin Guides',
-};
+import { StyledListInternalLink, navItemStyles } from './styles';
 
 interface DocSection {
 	title: string;
 	id: string;
 	order: number;
 	category: string;
+	/** From docs.config.json, via /api/docs. */
+	categoryLabel?: string;
 }
 
 const DocumentationDropdown = () => {
@@ -71,27 +66,24 @@ const DocumentationDropdown = () => {
 			`}
 			onClick={(e) => e.stopPropagation()}
 		>
-			{CATEGORY_LABELS[category] ?? category}
+			{sections[0]?.categoryLabel ?? category}
 		</div>,
 		// Section links
 		...sections.map((section, i) => (
-			<InternalLink
+			<StyledListInternalLink
 				key={`${category}/${section.id}`}
 				path={`${INTERNAL_PATHS.DOCUMENTATION}/${category}/${section.id}` as INTERNAL_PATHS}
+				className={cx({
+					active: router.asPath === `${INTERNAL_PATHS.DOCUMENTATION}/${category}/${section.id}`,
+				})}
+				css={css`
+					${i === sections.length - 1 && category === categories[categories.length - 1]
+						? 'padding-bottom: 14px;'
+						: ''}
+				`}
 			>
-				<StyledListLink
-					className={cx({
-						active: router.asPath === `${INTERNAL_PATHS.DOCUMENTATION}/${category}/${section.id}`,
-					})}
-					css={css`
-						${i === sections.length - 1 && category === categories[categories.length - 1]
-							? 'padding-bottom: 14px;'
-							: ''}
-					`}
-				>
-					{section.title}
-				</StyledListLink>
-			</InternalLink>
+				{section.title}
+			</StyledListInternalLink>
 		)),
 	]);
 
@@ -102,16 +94,7 @@ const DocumentationDropdown = () => {
 
 	return (
 		<Dropdown
-			css={css`
-				width: 100%;
-				height: 100%;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				color: ${theme.colors.accent_dark};
-				font-size: 14px;
-				font-weight: bold;
-			`}
+			css={navItemStyles(theme)}
 			data={dropdownItems}
 			label="Documentation"
 			urls={docPaths}

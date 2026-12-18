@@ -1,8 +1,9 @@
 {
   "categories": [
-    { "id": "user", "label": "Users" },
-    { "id": "admin", "label": "Administrators" },
-    { "id": "development", "label": "Development" },
-    { "id": "arranger", "label": "Arranger (Search API)", "external": true }
+    { "id": "get-started", "label": "Get started" },
+    { "id": "run-qa", "label": "Run QA" },
+    { "id": "comparing-changes", "label": "Comparing changes" },
+    { "id": "cases-and-data", "label": "Cases and data" },
+    { "id": "reference", "label": "Reference" }
   ]
 }

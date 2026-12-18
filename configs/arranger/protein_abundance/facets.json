@@ -1,0 +1,57 @@
+{
+  "facets": {
+    "aggregations": [
+      {
+        "active": true,
+        "fieldName": "hugo_symbol_autocomplete",
+        "show": false,
+        "type": "Aggregations"
+      },
+      {
+        "active": true,
+        "fieldName": "data__hugo_symbol",
+        "show": true
+      },
+      {
+        "active": true,
+        "fieldName": "data__abundance_ppm",
+        "show": true
+      },
+      {
+        "active": true,
+        "fieldName": "data__tissue",
+        "show": true
+      },
+      {
+        "active": true,
+        "fieldName": "data__dataset_name",
+        "show": true
+      },
+      {
+        "active": true,
+        "fieldName": "data__is_oncogene",
+        "show": true
+      },
+      {
+        "active": true,
+        "fieldName": "data__is_tumor_suppressor_gene",
+        "show": true
+      },
+      {
+        "active": false,
+        "fieldName": "submission_metadata__submission_id",
+        "show": false
+      },
+      {
+        "active": false,
+        "fieldName": "submission_metadata__source_file_name",
+        "show": false
+      },
+      {
+        "active": false,
+        "fieldName": "submission_metadata__processed_at",
+        "show": false
+      }
+    ]
+  }
+}

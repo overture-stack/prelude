@@ -14,7 +14,6 @@ Prelude backs two grant deliverables: **Aim 1** — a local testing environment;
 ## Reporting & upstream (not prelude code)
 
 - **Name the dedicated dev environment** — reporting only: reference the separate dev environment and describe this repo explicitly as the *local testing* environment; keep the two claims distinct.
-- **Upstream arranger staleness** — `apps/arranger/apps/mcp-server/README.md` lists query execution under "Not Implemented Yet", but `execute-query` is implemented and registered; update before publishing. Now higher-priority: prelude's slimmed MCP docs (`docs/admin/01-MCP-Server-Setup.md`, `docs/development/02-MCP-Developer-Guide.md`) link out to this README as the "canonical" reference, so a reader following the link hits the stale "not implemented" claim that contradicts prelude's own accurate 4-tool inventory. Fix upstream before advertising the link.
 - **Publication** — source docs.overture.bio from the pinned arranger submodule; decide GitHub discoverability (merge `docs/` to `main`, set `overtureMCP` default, or point `main`'s README at docs.overture.bio). Until then, qualify "published" as branch/in-progress.
 
 <!-- Detail for these items originally lived in a root scoping doc (requirments.md), since moved/removed by the developer. Items above are self-contained; ask to re-link them if that doc lands somewhere permanent. -->

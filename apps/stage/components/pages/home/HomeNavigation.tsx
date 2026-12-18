@@ -1,6 +1,9 @@
 // components/pages/home/HomeNavigation.tsx
 import { css, useTheme } from '@emotion/react';
+import { ChevronDownIcon } from 'lucide-react';
 import { ReactElement, useEffect, useState } from 'react';
+
+import { Button } from '@/components/ui/button';
 import { INTERNAL_PATHS } from '../../../global/utils/constants';
 import { DataTableInfo } from '../../../global/utils/dataTablesDiscovery';
 import { DATA_TABLE_GROUP_ORDER } from '../../../global/utils/tableConfig';
@@ -16,12 +19,6 @@ function sortGroups(groups: string[]): string[] {
 		return ai - bi;
 	});
 }
-
-const CATEGORY_LABELS: Record<string, string> = {
-	user: 'User Guides',
-	developer: 'Developer Guides',
-	admin: 'Admin Guides',
-};
 
 interface SubItem {
 	title: string;
@@ -44,6 +41,8 @@ interface SectionItem {
 	id: string;
 	order: number;
 	category: string;
+	/** From docs.config.json, via /api/docs. */
+	categoryLabel?: string;
 }
 
 const HomeNavigation = (): ReactElement => {
@@ -59,14 +58,14 @@ const HomeNavigation = (): ReactElement => {
 			isDynamic: true,
 		},
 		{
-			title: 'Conversational Data Discovey Setup',
-			link: `${INTERNAL_PATHS.DOCUMENTATION}/user/setup`,
-			description: 'Connect a host application and run your first query',
+			title: 'Set Up the QA Test Bed',
+			link: `${INTERNAL_PATHS.DOCUMENTATION}/get-started/set-up`,
+			description: 'Start the test bed, load the test data and run your first QA check',
 		},
 		{
 			title: 'Project Documentation',
 			link: INTERNAL_PATHS.DOCUMENTATION,
-			description: 'User, admin and developer documentation',
+			description: 'Getting started, running QA, maintaining the test bed, and reference',
 			isDynamic: true,
 		},
 		{
@@ -146,7 +145,7 @@ const HomeNavigation = (): ReactElement => {
 						grouped.get(cat)!.push(section);
 					}
 					const subItems: SubItem[] = Array.from(grouped.entries()).flatMap(([category, sections]) => [
-						{ title: CATEGORY_LABELS[category] ?? category, link: '', isHeader: true },
+						{ title: sections[0]?.categoryLabel ?? category, link: '', isHeader: true },
 						...sections.map((section) => ({
 							title: section.title,
 							link: `${INTERNAL_PATHS.DOCUMENTATION}/${section.category}/${section.id}`,
@@ -233,20 +232,13 @@ const HomeNavigation = (): ReactElement => {
 		cardTitle: css`
 			font-size: 1.125rem;
 			font-weight: 600;
-			color: ${theme.colors.primary};
+			color: ${theme.colors.primary_dark};
 			margin: 0 0 4px 0;
 		`,
 		cardDescription: css`
 			font-size: 0.875rem;
 			color: ${theme.colors.grey_6};
 			margin: 4px 0;
-		`,
-		dropdownButton: css`
-			background: none;
-			border: none;
-			cursor: pointer;
-			transition: transform 0.2s ease;
-			padding: 4px;
 		`,
 		dropdownContent: css`
 			border-top: 1px solid ${theme.colors.grey_3};
@@ -315,19 +307,20 @@ const HomeNavigation = (): ReactElement => {
 								<div css={styles.cardHeader}>
 									<h3 css={styles.cardTitle}>{card.title}</h3>
 									{card.subItems && card.subItems.length > 0 && (
-										<button
+										<Button
+											variant="ghost"
+											size="icon-sm"
 											onClick={(e) => {
 												e.stopPropagation();
 												setOpenDropdown(openDropdown === index ? null : index);
 											}}
-											css={css`
-												${styles.dropdownButton}
-												transform: ${openDropdown === index ? 'rotate(180deg)' : 'rotate(0deg)'};
-											`}
+											aria-expanded={openDropdown === index}
 											aria-label={openDropdown === index ? 'Hide options' : 'Show options'}
 										>
-											▼
-										</button>
+											<ChevronDownIcon
+												className={`transition-transform duration-200 ${openDropdown === index ? 'rotate-180' : ''}`}
+											/>
+										</Button>
 									)}
 								</div>
 								<p css={styles.cardDescription}>{card.description}</p>

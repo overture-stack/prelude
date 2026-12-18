@@ -42,6 +42,20 @@ if [ -z "$indices" ]; then
     exit 1
 fi
 
+# Conductor writes a blank CSV cell as "" rather than leaving the field out. OpenSearch skips ""
+# when it indexes a numeric field, but keeps it in the stored record, so Arranger then fails to
+# return the field ("Float cannot represent non numeric value") and keyword fields get a "" bucket
+# instead of a missing one. Every index runs this pipeline on the way in, which drops blank values
+# under `data` (conductor's tables); the ARGO donor documents have no `data` and pass unchanged.
+EMPTY_VALUES_PIPELINE="drop-empty-values"
+curl -s -f -u "$ES_USER:$ES_PASS" -X PUT "$ES_URL/_ingest/pipeline/$EMPTY_VALUES_PIPELINE" \
+    -H "Content-Type: application/json" -d '{
+      "description": "Drop blank CSV cells (empty or whitespace-only strings) from data",
+      "processors": [{"script": {"lang": "painless",
+        "source": "if (ctx.data instanceof Map) { ctx.data.values().removeIf(v -> v instanceof String && ((String) v).trim().isEmpty()); }"}}]
+    }' > /dev/null \
+    || { printf "   └─ \033[1;31mError:\033[0m Could not write ingest pipeline %s\n" "$EMPTY_VALUES_PIPELINE"; exit 1; }
+
 index_total=$(printf '%s\n' "$indices" | grep -c .)
 printf "   └─ \033[1;36mElasticsearch:\033[0m Setting up %d indices from %s\n" "$index_total" "$ES_INDEX_CONFIG_DIR"
 
@@ -62,22 +76,23 @@ for line in $indices; do
         exit 1
     fi
 
-    if ! curl -s -u "$ES_USER:$ES_PASS" "$ES_URL/_template/$template_name" | grep -q "\"index_patterns\""; then
-        curl -s -u "$ES_USER:$ES_PASS" -X PUT "$ES_URL/_template/$template_name" \
-            -H "Content-Type: application/json" -d @"$template_file" > /dev/null \
-        && printf "   └─ \033[1;36mInfo:\033[0m Created template %s\n" "$template_name"
+    # Every run rebuilds the index from its mapping file, empty. The loaders that follow
+    # append (conductor gives each CSV row a new id), and the OpenSearch volume outlives
+    # `make down`, so reusing an index would load every record twice; rebuilding also makes
+    # an edited mapping file take effect, which reusing a template or index never did.
+    curl -s -u "$ES_USER:$ES_PASS" -X PUT "$ES_URL/_template/$template_name" \
+        -H "Content-Type: application/json" -d @"$template_file" > /dev/null \
+        || { printf "   └─ \033[1;31mError:\033[0m Could not write template %s\n" "$template_name"; IFS="$OLD_IFS"; exit 1; }
+    if curl -s -f -u "$ES_USER:$ES_PASS" -X GET "$ES_URL/$index_name" > /dev/null 2>&1; then
+        curl -s -u "$ES_USER:$ES_PASS" -X DELETE "$ES_URL/$index_name" > /dev/null
+        rebuilt="Rebuilt"
     else
-        printf "   └─ \033[1;36mInfo:\033[0m Template %s already exists, skipping\n" "$template_name"
+        rebuilt="Created"
     fi
-
-    if ! curl -s -f -u "$ES_USER:$ES_PASS" -X GET "$ES_URL/$index_name" > /dev/null 2>&1; then
-        curl -s -u "$ES_USER:$ES_PASS" -X PUT "$ES_URL/$index_name" \
-            -H "Content-Type: application/json" \
-            -d "{\"aliases\": {\"$alias_name\": {}}}" > /dev/null
-        printf "   └─ \033[1;36mInfo:\033[0m Created index %s with alias %s\n" "$index_name" "$alias_name"
-    else
-        printf "   └─ \033[1;36mInfo:\033[0m Index %s already exists\n" "$index_name"
-    fi
+    curl -s -u "$ES_USER:$ES_PASS" -X PUT "$ES_URL/$index_name" \
+        -H "Content-Type: application/json" \
+        -d "{\"aliases\": {\"$alias_name\": {}}, \"settings\": {\"index.default_pipeline\": \"$EMPTY_VALUES_PIPELINE\"}}" > /dev/null
+    printf "   └─ \033[1;36mInfo:\033[0m %s index %s (alias %s) from %s\n" "$rebuilt" "$index_name" "$alias_name" "$(basename "$template_file")"
 done
 IFS="$OLD_IFS"
 

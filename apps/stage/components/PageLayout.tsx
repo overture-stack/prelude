@@ -7,7 +7,7 @@ import Footer from './Footer';
 import PageHead from './Head';
 import NavBar from './NavBar/NavBar';
 
-const PageLayout = ({ children, subtitle }: { children: ReactNode; subtitle?: string }) => {
+const PageLayout = ({ children, subtitle }: { children?: ReactNode; subtitle?: string }) => {
 	return (
 		<>
 			<PageHead subtitle={subtitle}></PageHead>
